@@ -1,0 +1,107 @@
+{
+  "description": "Manual mapping of fund categories based on AMFI's published scheme categorization. This file is manually curated and should be updated when adding new funds to the curated list.",
+  "lastUpdated": "2025-01-01",
+  "mappings": {
+    "120503": {
+      "category": "LargeCap",
+      "subCategory": "Large Cap"
+    },
+    "122639": {
+      "category": "LargeCap",
+      "subCategory": "Large Cap"
+    },
+    "118989": {
+      "category": "LargeCap",
+      "subCategory": "Large Cap"
+    },
+    "120505": {
+      "category": "LargeCap",
+      "subCategory": "Large Cap"
+    },
+    "122632": {
+      "category": "LargeCap",
+      "subCategory": "Large Cap"
+    },
+    "120509": {
+      "category": "LargeCap",
+      "subCategory": "Large Cap"
+    },
+    "120501": {
+      "category": "Index",
+      "subCategory": "Nifty 50 Index"
+    },
+    "119551": {
+      "category": "Index",
+      "subCategory": "Nifty 50 Index"
+    },
+    "120502": {
+      "category": "Index",
+      "subCategory": "Nifty 50 Index"
+    },
+    "122645": {
+      "category": "Index",
+      "subCategory": "Nifty 50 Index"
+    },
+    "120510": {
+      "category": "Index",
+      "subCategory": "Nifty 50 Index"
+    },
+    "120506": {
+      "category": "MidCap",
+      "subCategory": "Mid Cap"
+    },
+    "122640": {
+      "category": "MidCap",
+      "subCategory": "Mid Cap"
+    },
+    "118990": {
+      "category": "MidCap",
+      "subCategory": "Mid Cap"
+    },
+    "120507": {
+      "category": "MidCap",
+      "subCategory": "Mid Cap"
+    },
+    "122633": {
+      "category": "MidCap",
+      "subCategory": "Mid Cap"
+    },
+    "120508": {
+      "category": "SmallCap",
+      "subCategory": "Small Cap"
+    },
+    "122641": {
+      "category": "SmallCap",
+      "subCategory": "Small Cap"
+    },
+    "118991": {
+      "category": "SmallCap",
+      "subCategory": "Small Cap"
+    },
+    "120504": {
+      "category": "FlexiCap",
+      "subCategory": "Flexi Cap"
+    },
+    "122642": {
+      "category": "FlexiCap",
+      "subCategory": "Flexi Cap"
+    },
+    "118992": {
+      "category": "FlexiCap",
+      "subCategory": "Flexi Cap"
+    },
+    "120511": {
+      "category": "ELSS",
+      "subCategory": "ELSS (Tax Saving)"
+    },
+    "122643": {
+      "category": "ELSS",
+      "subCategory": "ELSS (Tax Saving)"
+    },
+    "118993": {
+      "category": "ELSS",
+      "subCategory": "ELSS (Tax Saving)"
+    }
+  },
+  "notes": "This is a starter set of mappings. Expand this file as you add more funds to the curated ingestion list. Categories should match AMFI's official scheme categorization."
+}

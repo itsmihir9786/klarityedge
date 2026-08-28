@@ -1,0 +1,120 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url = env("DATABASE_URL")
+}
+
+model Lead {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  fullname  String   @db.VarChar(255)
+  phone     String   @db.VarChar(50)
+  email     String   @unique @db.VarChar(255)
+  status    String   @default("New") @db.VarChar(50)
+  createdAt DateTime @default(now())
+}
+
+model Inquiry {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  email     String   @db.VarChar(255)
+  message   String   @db.Text
+  status    String   @default("Received") @db.VarChar(50)
+  createdAt DateTime @default(now())
+}
+
+enum FundCategory {
+  LargeCap
+  MidCap
+  SmallCap
+  MultiCap
+  FlexiCap
+  ELSS
+  Debt
+  Hybrid
+  Sectoral
+  Index
+  Other
+}
+
+model Fund {
+  id          Int          @id @default(autoincrement())
+  schemeCode String       @unique @db.VarChar(50)
+  schemeName String       @db.VarChar(500)
+  amcName     String       @db.VarChar(255)
+  category    FundCategory
+  subCategory String?      @db.VarChar(255)
+  isActive    Boolean      @default(true)
+  navs        FundNav[]
+  metrics     FundMetrics?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([category])
+  @@index([amcName])
+  @@index([isActive])
+}
+
+model FundNav {
+  id        Int      @id @default(autoincrement())
+  fundId    Int
+  fund      Fund     @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  nav       Decimal  @db.Decimal(10, 4)
+  createdAt DateTime @default(now())
+
+  @@unique([fundId, date])
+  @@index([fundId, date])
+}
+
+model BenchmarkNav {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  date      DateTime @db.Date
+  nav       Decimal  @db.Decimal(10, 4)
+  createdAt DateTime @default(now())
+
+  @@unique([name, date])
+  @@index([name, date])
+}
+
+model FundMetrics {
+  id                      Int      @id @default(autoincrement())
+  fundId                  Int      @unique
+  fund                    Fund     @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  lastCalculated          DateTime @default(now())
+
+  // Returns (CAGR-based)
+  return1M                Float?
+  return3M                Float?
+  return6M                Float?
+  return1Y                Float?
+  return3Y                Float?
+  return5Y                Float?
+  return10Y               Float?
+  returnSinceInception    Float?
+
+  // Risk ratios
+  volatility              Float?
+  beta                    Float?
+  sharpeRatio             Float?
+  sortinoRatio            Float?
+  treynorRatio            Float?
+  jensensAlpha            Float?
+  informationRatio        Float?
+  upsideCaptureRatio      Float?
+  downsideCaptureRatio    Float?
+
+  // Additional metadata
+  navLatest               Decimal? @db.Decimal(10, 4)
+  navLatestDate           DateTime?
+
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  @@index([lastCalculated])
+}

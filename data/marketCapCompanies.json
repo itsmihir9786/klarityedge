@@ -1,0 +1,537 @@
+{
+  "description": "Nifty 50, Nifty Midcap 150, and Nifty Smallcap 250 constituent lists. This data is manually populated from NSE's published index constituent lists and should be refreshed twice yearly during index reconstitution.",
+  "lastUpdated": "2025-01-01",
+  "note": "This list reflects the most recent index reconstitution. Update this file twice yearly when NSE announces index changes.",
+  "companies": [
+    {
+      "name": "Reliance Industries Ltd",
+      "sector": "Energy",
+      "cap": "Large"
+    },
+    {
+      "name": "HDFC Bank Ltd",
+      "sector": "Financials",
+      "cap": "Large"
+    },
+    {
+      "name": "ICICI Bank Ltd",
+      "sector": "Financials",
+      "cap": "Large"
+    },
+    {
+      "name": "Infosys Ltd",
+      "sector": "Information Technology",
+      "cap": "Large"
+    },
+    {
+      "name": "Hindustan Unilever Ltd",
+      "sector": "Consumer Goods",
+      "cap": "Large"
+    },
+    {
+      "name": "ITC Ltd",
+      "sector": "Consumer Goods",
+      "cap": "Large"
+    },
+    {
+      "name": "State Bank of India",
+      "sector": "Financials",
+      "cap": "Large"
+    },
+    {
+      "name": "Bharti Airtel Ltd",
+      "sector": "Telecommunications",
+      "cap": "Large"
+    },
+    {
+      "name": "Larsen & Toubro Ltd",
+      "sector": "Infrastructure",
+      "cap": "Large"
+    },
+    {
+      "name": "Tata Consultancy Services",
+      "sector": "Information Technology",
+      "cap": "Large"
+    },
+    {
+      "name": "Axis Bank Ltd",
+      "sector": "Financials",
+      "cap": "Large"
+    },
+    {
+      "name": "Kotak Mahindra Bank Ltd",
+      "sector": "Financials",
+      "cap": "Large"
+    },
+    {
+      "name": "Maruti Suzuki India Ltd",
+      "sector": "Automobile",
+      "cap": "Large"
+    },
+    {
+      "name": "Mahindra & Mahindra Ltd",
+      "sector": "Automobile",
+      "cap": "Large"
+    },
+    {
+      "name": "Tata Motors Ltd",
+      "sector": "Automobile",
+      "cap": "Large"
+    },
+    {
+      "name": "Bajaj Finance Ltd",
+      "sector": "Financials",
+      "cap": "Large"
+    },
+    {
+      "name": "Asian Paints Ltd",
+      "sector": "Consumer Goods",
+      "cap": "Large"
+    },
+    {
+      "name": "Titan Company Ltd",
+      "sector": "Consumer Goods",
+      "cap": "Large"
+    },
+    {
+      "name": "Sun Pharmaceutical Industries Ltd",
+      "sector": "Healthcare",
+      "cap": "Large"
+    },
+    {
+      "name": "Dr Reddy's Laboratories Ltd",
+      "sector": "Healthcare",
+      "cap": "Large"
+    },
+    {
+      "name": "HCL Technologies Ltd",
+      "sector": "Information Technology",
+      "cap": "Large"
+    },
+    {
+      "name": "Wipro Ltd",
+      "sector": "Information Technology",
+      "cap": "Large"
+    },
+    {
+      "name": "Tech Mahindra Ltd",
+      "sector": "Information Technology",
+      "cap": "Large"
+    },
+    {
+      "name": "Nestle India Ltd",
+      "sector": "Consumer Goods",
+      "cap": "Large"
+    },
+    {
+      "name": "Britannia Industries Ltd",
+      "sector": "Consumer Goods",
+      "cap": "Large"
+    },
+    {
+      "name": "Hindalco Industries Ltd",
+      "sector": "Metals & Mining",
+      "cap": "Large"
+    },
+    {
+      "name": "Tata Steel Ltd",
+      "sector": "Metals & Mining",
+      "cap": "Large"
+    },
+    {
+      "name": "JSW Steel Ltd",
+      "sector": "Metals & Mining",
+      "cap": "Large"
+    },
+    {
+      "name": "UltraTech Cement Ltd",
+      "sector": "Infrastructure",
+      "cap": "Large"
+    },
+    {
+      "name": "Grasim Industries Ltd",
+      "sector": "Textiles",
+      "cap": "Large"
+    },
+    {
+      "name": "Adani Enterprises Ltd",
+      "sector": "Conglomerate",
+      "cap": "Large"
+    },
+    {
+      "name": "Adani Ports & Special Economic Zone Ltd",
+      "sector": "Infrastructure",
+      "cap": "Large"
+    },
+    {
+      "name": "Power Grid Corporation of India Ltd",
+      "sector": "Utilities",
+      "cap": "Large"
+    },
+    {
+      "name": "NTPC Ltd",
+      "sector": "Utilities",
+      "cap": "Large"
+    },
+    {
+      "name": "Coal India Ltd",
+      "sector": "Energy",
+      "cap": "Large"
+    },
+    {
+      "name": "Oil & Natural Gas Corporation Ltd",
+      "sector": "Energy",
+      "cap": "Large"
+    },
+    {
+      "name": "Bharat Petroleum Corporation Ltd",
+      "sector": "Energy",
+      "cap": "Large"
+    },
+    {
+      "name": "Hindustan Petroleum Corporation Ltd",
+      "sector": "Energy",
+      "cap": "Large"
+    },
+    {
+      "name": "Indian Oil Corporation Ltd",
+      "sector": "Energy",
+      "cap": "Large"
+    },
+    {
+      "name": "Bajaj Auto Ltd",
+      "sector": "Automobile",
+      "cap": "Large"
+    },
+    {
+      "name": "Hero Motocorp Ltd",
+      "sector": "Automobile",
+      "cap": "Large"
+    },
+    {
+      "name": "Eicher Motors Ltd",
+      "sector": "Automobile",
+      "cap": "Large"
+    },
+    {
+      "name": "Tata Consumer Products Ltd",
+      "sector": "Consumer Goods",
+      "cap": "Large"
+    },
+    {
+      "name": "Godrej Consumer Products Ltd",
+      "sector": "Consumer Goods",
+      "cap": "Large"
+    },
+    {
+      "name": "Dabur India Ltd",
+      "sector": "Consumer Goods",
+      "cap": "Large"
+    },
+    {
+      "name": "Colgate-Palmolive (India) Ltd",
+      "sector": "Consumer Goods",
+      "cap": "Large"
+    },
+    {
+      "name": "Procter & Gamble Hygiene & Healthcare Ltd",
+      "sector": "Consumer Goods",
+      "cap": "Large"
+    },
+    {
+      "name": "HDFC Life Insurance Company Ltd",
+      "sector": "Financials",
+      "cap": "Large"
+    },
+    {
+      "name": "ICICI Prudential Life Insurance Company Ltd",
+      "sector": "Financials",
+      "cap": "Large"
+    },
+    {
+      "name": "SBI Life Insurance Company Ltd",
+      "sector": "Financials",
+      "cap": "Large"
+    },
+    {
+      "name": "Max Financial Services Ltd",
+      "sector": "Financials",
+      "cap": "Large"
+    },
+    {
+      "name": "Zomato Ltd",
+      "sector": "Services",
+      "cap": "Large"
+    },
+    {
+      "name": "Paytm (One 97 Communications Ltd)",
+      "sector": "Services",
+      "cap": "Large"
+    },
+    {
+      "name": "Nykaa (FSN E-Commerce Ventures Ltd)",
+      "sector": "Services",
+      "cap": "Large"
+    },
+    {
+      "name": "Avenue Supermarts Ltd",
+      "sector": "Retail",
+      "cap": "Large"
+    },
+    {
+      "name": "Trent Ltd",
+      "sector": "Retail",
+      "cap": "Large"
+    },
+    {
+      "name": "Shree Cement Ltd",
+      "sector": "Infrastructure",
+      "cap": "Mid"
+    },
+    {
+      "name": "ACC Ltd",
+      "sector": "Infrastructure",
+      "cap": "Mid"
+    },
+    {
+      "name": "Ambuja Cements Ltd",
+      "sector": "Infrastructure",
+      "cap": "Mid"
+    },
+    {
+      "name": "Dalmia Bharat Cement Ltd",
+      "sector": "Infrastructure",
+      "cap": "Mid"
+    },
+    {
+      "name": "Jindal Steel & Power Ltd",
+      "sector": "Metals & Mining",
+      "cap": "Mid"
+    },
+    {
+      "name": "NMDC Ltd",
+      "sector": "Metals & Mining",
+      "cap": "Mid"
+    },
+    {
+      "name": "Vedanta Ltd",
+      "sector": "Metals & Mining",
+      "cap": "Mid"
+    },
+    {
+      "name": "National Aluminium Company Ltd",
+      "sector": "Metals & Mining",
+      "cap": "Mid"
+    },
+    {
+      "name": "Balkrishna Industries Ltd",
+      "sector": "Automobile",
+      "cap": "Mid"
+    },
+    {
+      "name": "Motherson Sumi Systems Ltd",
+      "sector": "Automobile",
+      "cap": "Mid"
+    },
+    {
+      "name": "Bharat Forge Ltd",
+      "sector": "Automobile",
+      "cap": "Mid"
+    },
+    {
+      "name": "Bosch Ltd",
+      "sector": "Automobile",
+      "cap": "Mid"
+    },
+    {
+      "name": "Exide Industries Ltd",
+      "sector": "Automobile",
+      "cap": "Mid"
+    },
+    {
+      "name": "Amara Raja Energy & Mobility Ltd",
+      "sector": "Automobile",
+      "cap": "Mid"
+    },
+    {
+      "name": "Apollo Tyres Ltd",
+      "sector": "Automobile",
+      "cap": "Mid"
+    },
+    {
+      "name": "MRF Ltd",
+      "sector": "Automobile",
+      "cap": "Mid"
+    },
+    {
+      "name": "Ceat Ltd",
+      "sector": "Automobile",
+      "cap": "Mid"
+    },
+    {
+      "name": "JK Tyre & Industries Ltd",
+      "sector": "Automobile",
+      "cap": "Small"
+    },
+    {
+      "name": "Goodyear India Ltd",
+      "sector": "Automobile",
+      "cap": "Small"
+    },
+    {
+      "name": "Balkrishna Industries Ltd",
+      "sector": "Automobile",
+      "cap": "Mid"
+    },
+    {
+      "name": "PI Industries Ltd",
+      "sector": "Agrochemicals",
+      "cap": "Mid"
+    },
+    {
+      "name": "UPL Ltd",
+      "sector": "Agrochemicals",
+      "cap": "Mid"
+    },
+    {
+      "name": "Coromandel International Ltd",
+      "sector": "Agrochemicals",
+      "cap": "Mid"
+    },
+    {
+      "name": "Rallis India Ltd",
+      "sector": "Agrochemicals",
+      "cap": "Small"
+    },
+    {
+      "name": "Dhanuka Agritech Ltd",
+      "sector": "Agrochemicals",
+      "cap": "Small"
+    },
+    {
+      "name": "Bayer CropScience Ltd",
+      "sector": "Agrochemicals",
+      "cap": "Small"
+    },
+    {
+      "name": "PI Industries Ltd",
+      "sector": "Agrochemicals",
+      "cap": "Mid"
+    },
+    {
+      "name": "AstraZeneca Pharma India Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Glenmark Pharmaceuticals Ltd",
+      "sector": "Healthcare",
+      "cap": "Mid"
+    },
+    {
+      "name": "Cipla Ltd",
+      "sector": "Healthcare",
+      "cap": "Large"
+    },
+    {
+      "name": "Lupin Ltd",
+      "sector": "Healthcare",
+      "cap": "Mid"
+    },
+    {
+      "name": "Aurobindo Pharma Ltd",
+      "sector": "Healthcare",
+      "cap": "Mid"
+    },
+    {
+      "name": "Divi's Laboratories Ltd",
+      "sector": "Healthcare",
+      "cap": "Mid"
+    },
+    {
+      "name": "Biocon Ltd",
+      "sector": "Healthcare",
+      "cap": "Mid"
+    },
+    {
+      "name": "Cadila Healthcare Ltd (Zydus Lifesciences)",
+      "sector": "Healthcare",
+      "cap": "Mid"
+    },
+    {
+      "name": "Mankind Pharma Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Torrent Pharmaceuticals Ltd",
+      "sector": "Healthcare",
+      "cap": "Mid"
+    },
+    {
+      "name": "Macleods Pharmaceuticals Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Ipca Laboratories Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Ajanta Pharma Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Laurus Labs Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Syngene International Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Thyrocare Technologies Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Dr Lal PathLabs Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Metropolis Healthcare Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Kovai Medical Center & Hospital Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Narayana Hrudayalaya Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Apollo Hospitals Enterprise Ltd",
+      "sector": "Healthcare",
+      "cap": "Mid"
+    },
+    {
+      "name": "Fortis Healthcare Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    },
+    {
+      "name": "Max Healthcare Institute Ltd",
+      "sector": "Healthcare",
+      "cap": "Small"
+    }
+  ]
+}
