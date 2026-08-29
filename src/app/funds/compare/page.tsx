@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, X, TrendingUp, Shield } from "lucide-react";
 import Link from "next/link";
@@ -55,7 +55,7 @@ const comparisonMetrics = [
   { key: "downsideCaptureRatio", label: "Downside Capture", format: "number", higherIsBetter: false },
 ];
 
-export default function CompareFundsPage() {
+function CompareFundsContent() {
   const [funds, setFunds] = useState<Fund[]>([]);
   const [loading, setLoading] = useState(true);
   const searchParams = useSearchParams();
@@ -297,5 +297,22 @@ export default function CompareFundsPage() {
         </p>
       </motion.div>
     </div>
+  );
+}
+
+export default function CompareFundsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="w-full max-w-7xl mx-auto px-4 py-12 flex-1 z-10">
+          <div className="text-center py-12">
+            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+            <p className="mt-4 text-gray-600">Loading comparison...</p>
+          </div>
+        </div>
+      }
+    >
+      <CompareFundsContent />
+    </Suspense>
   );
 }

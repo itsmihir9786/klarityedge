@@ -4,7 +4,6 @@ import { useState, useEffect, use } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, TrendingUp, Shield, Activity, BarChart3, Plus, Search, ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
@@ -59,8 +58,6 @@ export default function FundDetailPage({ params }: { params: Promise<{ schemeCod
   const [fund, setFund] = useState<FundDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [chartRange, setChartRange] = useState<"1Y" | "3Y" | "5Y" | "Max">("1Y");
-  const searchParams = useSearchParams();
-  const compareMode = searchParams.get("compare") === "true";
   const [searchResults, setSearchResults] = useState<any[]>([]);
   const [searchLoading, setSearchLoading] = useState(false);
   const [showSearch, setShowSearch] = useState(false);

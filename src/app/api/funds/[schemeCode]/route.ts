@@ -5,12 +5,12 @@ const prisma = new PrismaClient();
 
 export async function GET(
   request: Request,
-  { params }: { params: Promise<{ schemeCode: string }> | { schemeCode: string } }
+  { params }: { params: Promise<{ schemeCode: string }> }
 ) {
   try {
-    const resolvedParams = await Promise.resolve(params);
+    const { schemeCode } = await params;
     const fund = await prisma.fund.findUnique({
-      where: { schemeCode: resolvedParams.schemeCode },
+      where: { schemeCode },
       include: {
         metrics: true,
         navs: {
