@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, TrendingUp, Shield, Percent, Users, Umbrella, Target, BookOpen, Crown, RefreshCw } from "lucide-react";
 import EducationCarousel from "@/components/home/EducationCarousel";
 import WealthStrategiesSection from "@/components/home/WealthStrategiesSection";
+import CertifiedDistributorsSection from "@/components/CertifiedDistributorsSection";
 import WhatsAppMenu from "@/components/WhatsAppMenu";
 
 export default function Home() {
@@ -148,6 +149,9 @@ export default function Home() {
 
       {/* Wealth Management Strategies Section */}
       <WealthStrategiesSection />
+
+      {/* Certified Distributors Strip (SIF / AIF / PMS) */}
+      <CertifiedDistributorsSection compact />
 
       {/* Rotating Financial Concepts Carousel */}
       <EducationCarousel />
