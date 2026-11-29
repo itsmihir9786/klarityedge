@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { parsePhoneNumberWithError, isValidPhoneNumber } from "libphonenumber-js";
+import { isValidPhoneNumber } from "libphonenumber-js";
 import { motion } from "framer-motion";
-import { Loader2, CheckCircle2, AlertCircle, MessageCircle, Clock, Send, ArrowRight } from "lucide-react";
+import { Loader2, CheckCircle2, MessageCircle, Send, ArrowRight } from "lucide-react";
 
 // Lead form schema
 const leadSchema = z.object({
@@ -40,7 +41,7 @@ export default function ContactPage() {
     register: registerLead,
     handleSubmit: handleLeadSubmit,
     reset: resetLead,
-    formState: { errors: leadErrors, isValid: isLeadValid },
+    formState: { errors: leadErrors },
     watch: watchLead
   } = useForm<LeadFormData>({ resolver: zodResolver(leadSchema), mode: "onChange" });
 
@@ -60,9 +61,9 @@ export default function ContactPage() {
       if (!response.ok) throw new Error(result.error || "Failed to submit form.");
       setLeadStatus("success");
       resetLead();
-    } catch (err: any) {
+    } catch (err: unknown) {
       setLeadStatus("error");
-      setLeadError(err.message || "An unexpected error occurred. Please try again.");
+      setLeadError(err instanceof Error ? err.message : "An unexpected error occurred. Please try again.");
     } finally {
       setIsSubmittingLead(false);
     }
@@ -91,7 +92,7 @@ export default function ContactPage() {
       if (!response.ok) throw new Error("Failed to submit inquiry.");
       setInquiryStatus("success");
       resetInquiry();
-    } catch (err) {
+    } catch {
       setInquiryStatus("error");
     } finally {
       setIsInquirySubmitting(false);
@@ -120,6 +121,15 @@ export default function ContactPage() {
           </h1>
           <p className="text-lg text-gray-700">
             Leave your details and our team will help you start your systematic investment plan.
+          </p>
+          <p className="text-sm text-gray-600 mt-2">
+            Want a step-by-step guided experience?{" "}
+            <Link
+              href="/start"
+              className="font-semibold text-secondary hover:text-secondary-hover underline underline-offset-2"
+            >
+              Get Started with our 1-minute questionnaire
+            </Link>
           </p>
         </div>
 

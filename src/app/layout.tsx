@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import Link from "next/link";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MobileStickyCta from "@/components/MobileStickyCta";
 import { cn } from "@/lib/utils";
 
 const inter = Inter({ 
@@ -50,12 +50,7 @@ export default function RootLayout({
         </main>
         
         {/* Mobile Sticky CTA */}
-        <Link
-          href="/contact"
-          className="md:hidden fixed bottom-4 left-4 right-4 z-40 px-6 py-3 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold shadow-lg transition-all text-center"
-        >
-          Get Started
-        </Link>
+        <MobileStickyCta />
         
         <Footer />
       </body>

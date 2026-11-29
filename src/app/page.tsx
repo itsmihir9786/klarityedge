@@ -70,6 +70,12 @@ export default function Home() {
               Get Started
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
             </Link>
+            <Link
+              href="/start"
+              className="px-8 py-4 rounded-full border-2 border-primary/20 bg-white/80 hover:bg-white hover:border-secondary text-primary text-lg font-bold transition-all flex items-center justify-center w-full sm:w-auto"
+            >
+              Quick Questionnaire
+            </Link>
           </div>
         </motion.div>
       </section>
