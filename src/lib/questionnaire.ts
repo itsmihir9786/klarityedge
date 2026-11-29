@@ -94,6 +94,29 @@ export const sourceSchema = z
     return cleaned ? cleaned.slice(0, 100) : "questionnaire";
   });
 
+export const utmSchema = z
+  .record(z.string(), z.string())
+  .optional()
+  .default({})
+  .transform((record) => {
+    const allowedKeys = new Set([
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_term",
+      "utm_content",
+    ]);
+    const sanitized: Record<string, string> = {};
+    for (const [key, val] of Object.entries(record)) {
+      if (!allowedKeys.has(key)) continue;
+      const cleaned = sanitizeText(val).slice(0, 100);
+      if (cleaned) {
+        sanitized[key] = cleaned;
+      }
+    }
+    return sanitized;
+  });
+
 export const questionnaireSchema = z.object({
   name: fullNameSchema,
   email: emailSchema,
@@ -102,6 +125,7 @@ export const questionnaireSchema = z.object({
   message: messageSchema,
   consent: consentSchema,
   source: sourceSchema,
+  utm: utmSchema,
   // Honeypot field: must remain empty
   website: z.string().optional().default(""),
 });

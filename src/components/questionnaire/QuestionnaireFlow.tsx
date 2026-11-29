@@ -69,6 +69,11 @@ export default function QuestionnaireFlow() {
   const searchParams = useSearchParams();
   const utmSource = searchParams.get("utm_source")?.trim() || "";
   const source = utmSource ? utmSource : "questionnaire";
+  const utmParams: Record<string, string> = {};
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]) {
+    const val = searchParams.get(key)?.trim();
+    if (val) utmParams[key] = val;
+  }
 
   const [step, setStep] = useState<number>(1);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -192,6 +197,7 @@ export default function QuestionnaireFlow() {
       message,
       consent,
       source,
+      utm: utmParams,
       website,
     });
 
@@ -215,6 +221,7 @@ export default function QuestionnaireFlow() {
           message: parsed.data.message,
           consent: parsed.data.consent,
           source: parsed.data.source,
+          utm: parsed.data.utm,
           website,
         }),
       });

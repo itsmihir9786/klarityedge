@@ -11,15 +11,19 @@ datasource db {
 }
 
 model Lead {
-  id        String   @id @default(uuid()) @db.VarChar(36)
-  fullname  String   @db.VarChar(255)
-  phone     String   @db.VarChar(50)
-  email     String   @unique @db.VarChar(255)
-  intent    String?  @db.VarChar(100)
-  message   String?  @db.Text
-  source    String   @default("questionnaire") @db.VarChar(100)
-  status    String   @default("New") @db.VarChar(50)
-  createdAt DateTime @default(now())
+  id               String   @id @default(uuid()) @db.VarChar(36)
+  fullname         String   @db.VarChar(255)
+  phone            String   @db.VarChar(50)
+  email            String   @db.VarChar(255)
+  intent           String?  @db.VarChar(100)
+  message          String?  @db.Text
+  source           String   @default("questionnaire") @db.VarChar(100)
+  status           String   @default("New") @db.VarChar(50)
+  partnerEmailSent Boolean  @default(false)
+  userEmailSent    Boolean  @default(false)
+  createdAt        DateTime @default(now())
+
+  @@index([email])
 }
 
 model Inquiry {

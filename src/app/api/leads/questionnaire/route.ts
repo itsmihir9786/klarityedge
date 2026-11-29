@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { sendEmail } from "@/lib/email";
+import { sendEmail, type SendEmailResult } from "@/lib/email";
+import {
+  buildPartnerLeadReportEmail,
+  buildUserThankYouEmail,
+} from "@/lib/email/templates";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { escapeHtml, questionnaireSchema } from "@/lib/questionnaire";
+import { questionnaireSchema } from "@/lib/questionnaire";
+
+const DEFAULT_PARTNER_EMAIL = "partners@klarityedgellp.com";
 
 function getClientIp(req: Request): string {
   const forwardedFor = req.headers.get("x-forwarded-for");
@@ -13,6 +19,10 @@ function getClientIp(req: Request): string {
   const realIp = req.headers.get("x-real-ip")?.trim();
   if (realIp) return realIp;
   return "unknown";
+}
+
+function didDeliver(result: PromiseSettledResult<SendEmailResult>): boolean {
+  return result.status === "fulfilled" && result.value.success && !result.value.dryRun;
 }
 
 export async function POST(req: Request) {
@@ -64,7 +74,8 @@ export async function POST(req: Request) {
           fieldErrors[key] = issue.message;
         }
       }
-      const firstError = parsed.error.issues[0]?.message || "Please check your inputs and try again.";
+      const firstError =
+        parsed.error.issues[0]?.message || "Please check your inputs and try again.";
       return NextResponse.json(
         { error: firstError, fieldErrors },
         { status: 400 }
@@ -73,10 +84,10 @@ export async function POST(req: Request) {
 
     const data = parsed.data;
     const cleanMessage = data.message.length > 0 ? data.message : null;
+    const consentAt = new Date();
 
-    const lead = await prisma.lead.upsert({
-      where: { email: data.email },
-      create: {
+    const lead = await prisma.lead.create({
+      data: {
         fullname: data.name,
         email: data.email,
         phone: data.phone,
@@ -85,105 +96,81 @@ export async function POST(req: Request) {
         source: data.source,
         status: "New",
       },
-      update: {
-        fullname: data.name,
-        phone: data.phone,
-        intent: data.intent,
-        message: cleanMessage,
-        source: data.source,
-      },
     });
 
-    const safeName = escapeHtml(data.name);
-    const safeEmail = escapeHtml(data.email);
-    const safePhone = escapeHtml(data.phone);
-    const safeIntent = escapeHtml(data.intent);
-    const safeSource = escapeHtml(data.source);
-    const safeMessage = cleanMessage
-      ? escapeHtml(cleanMessage).replace(/\r?\n/g, "<br/>")
-      : "None provided";
-    const submittedAt = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
-
-    const adminEmail =
-      process.env.TEAM_NOTIFICATION_EMAIL?.trim() ||
-      process.env.TITAN_EMAIL?.trim();
-
-    const emailTasks: Promise<void>[] = [];
-
-    if (adminEmail) {
-      const adminHtml = `
-        <div style="font-family: Arial, sans-serif; color: #0A2540; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px;">
-          <h2 style="color: #0A2540; margin-top: 0;">New Questionnaire Lead</h2>
-          <p style="color: #4b5563; font-size: 14px;">A visitor completed the <strong>/start</strong> questionnaire on Klarity Edge LLP.</p>
-          <table style="width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px;">
-            <tr><td style="padding: 8px 0; font-weight: bold; width: 140px;">Full Name:</td><td style="padding: 8px 0;">${safeName}</td></tr>
-            <tr><td style="padding: 8px 0; font-weight: bold;">Email ID:</td><td style="padding: 8px 0;">${safeEmail}</td></tr>
-            <tr><td style="padding: 8px 0; font-weight: bold;">Mobile No:</td><td style="padding: 8px 0;">+91 ${safePhone}</td></tr>
-            <tr><td style="padding: 8px 0; font-weight: bold;">Intent:</td><td style="padding: 8px 0; color: #D99700; font-weight: bold;">${safeIntent}</td></tr>
-            <tr><td style="padding: 8px 0; font-weight: bold;">Source:</td><td style="padding: 8px 0;">${safeSource}</td></tr>
-            <tr><td style="padding: 8px 0; font-weight: bold; vertical-align: top;">Feedback / Queries:</td><td style="padding: 8px 0;">${safeMessage}</td></tr>
-            <tr><td style="padding: 8px 0; font-weight: bold;">Submitted (IST):</td><td style="padding: 8px 0;">${escapeHtml(submittedAt)}</td></tr>
-          </table>
-        </div>
-      `;
-
-      emailTasks.push(
-        sendEmail({
-          to: adminEmail,
-          subject: `New Questionnaire Lead: ${data.name} (${data.intent})`,
-          html: adminHtml,
-        })
-          .then((res) => {
-            if (!res.success) {
-              console.error("[Questionnaire] Admin notification email failed:", res.error);
-            }
-          })
-          .catch((err) => {
-            console.error("[Questionnaire] Admin notification email error:", err);
-          })
-      );
-    } else {
-      console.warn("[Questionnaire] TEAM_NOTIFICATION_EMAIL and TITAN_EMAIL are not configured; skipping admin email.");
+    const utmParams: Record<string, string> = { ...data.utm };
+    if (data.source && data.source !== "questionnaire" && !utmParams.utm_source) {
+      utmParams.utm_source = data.source;
     }
 
-    const userHtml = `
-      <div style="font-family: Arial, sans-serif; color: #0A2540; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px;">
-        <h2 style="color: #F2A900; margin-top: 0;">Thank You, ${safeName}!</h2>
-        <p style="font-size: 15px; line-height: 1.6;">
-          We have received your request regarding <strong>${safeIntent}</strong>.
-        </p>
-        <p style="font-size: 15px; line-height: 1.6;">
-          Our advisory team at Klarity Edge LLP will review your details and contact you shortly on <strong>+91 ${safePhone}</strong> or via email.
-        </p>
-        <p style="font-size: 14px; color: #4b5563; margin-top: 24px;">
-          Best regards,<br/>
-          <strong>Klarity Edge LLP</strong><br/>
-          Clarity Today • Prosperity Tomorrow
-        </p>
-        <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;" />
-        <p style="font-size: 11px; color: #6b7280; line-height: 1.4;">
-          Disclaimer: Mutual Fund investments are subject to market risks, read all scheme related documents carefully.
-        </p>
-      </div>
-    `;
+    const partnerEmailTo =
+      process.env.TEAM_NOTIFICATION_EMAIL?.trim() || DEFAULT_PARTNER_EMAIL;
 
-    emailTasks.push(
+    const userEmail = buildUserThankYouEmail({
+      name: data.name,
+      phone: data.phone,
+      intent: data.intent,
+    });
+
+    const partnerEmail = buildPartnerLeadReportEmail({
+      leadId: lead.id,
+      submittedAt: lead.createdAt,
+      consentAt,
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      intent: data.intent,
+      message: cleanMessage,
+      source: data.source,
+      utmParams,
+    });
+
+    const [partnerSettled, userSettled] = await Promise.allSettled([
+      sendEmail({
+        to: partnerEmailTo,
+        replyTo: partnerEmail.replyTo,
+        subject: partnerEmail.subject,
+        html: partnerEmail.html,
+        text: partnerEmail.text,
+      }),
       sendEmail({
         to: data.email,
-        subject: "Thank you for contacting Klarity Edge LLP",
-        html: userHtml,
-      })
-        .then((res) => {
-          if (!res.success) {
-            console.error("[Questionnaire] User confirmation email failed:", res.error);
-          }
-        })
-        .catch((err) => {
-          console.error("[Questionnaire] User confirmation email error:", err);
-        })
-    );
+        replyTo: userEmail.replyTo,
+        subject: userEmail.subject,
+        html: userEmail.html,
+        text: userEmail.text,
+      }),
+    ]);
 
-    await Promise.allSettled(emailTasks);
+    if (partnerSettled.status === "rejected") {
+      console.error("[Questionnaire] Partners email threw:", partnerSettled.reason);
+    } else if (!partnerSettled.value.success) {
+      console.error("[Questionnaire] Partners email failed:", partnerSettled.value.error);
+    }
+
+    if (userSettled.status === "rejected") {
+      console.error("[Questionnaire] User thank-you email threw:", userSettled.reason);
+    } else if (!userSettled.value.success) {
+      console.error("[Questionnaire] User thank-you email failed:", userSettled.value.error);
+    }
+
+    const partnerEmailSent = didDeliver(partnerSettled);
+    const userEmailSent = didDeliver(userSettled);
+
+    try {
+      await prisma.lead.update({
+        where: { id: lead.id },
+        data: {
+          partnerEmailSent,
+          userEmailSent,
+        },
+      });
+    } catch (flagUpdateError: unknown) {
+      console.error(
+        "[Questionnaire] Failed to update email delivery flags on Lead:",
+        flagUpdateError
+      );
+    }
 
     return NextResponse.json(
       {
@@ -192,6 +179,8 @@ export async function POST(req: Request) {
           id: lead.id,
           name: lead.fullname,
           source: lead.source,
+          partnerEmailSent,
+          userEmailSent,
         },
       },
       { status: 201 }
