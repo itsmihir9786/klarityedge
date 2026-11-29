@@ -2,24 +2,25 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, TrendingUp, Shield, Percent, HelpCircle, Users, Umbrella, Target, BookOpen, Crown, RefreshCw } from "lucide-react";
+import { ArrowRight, TrendingUp, Shield, Percent, Users, Umbrella, Target, BookOpen, Crown, RefreshCw } from "lucide-react";
+import EducationCarousel from "@/components/home/EducationCarousel";
 
 export default function Home() {
   return (
     <div className="flex flex-col items-center justify-center w-full flex-1">
-      
+
       {/* Hero Section */}
       <section className="w-full flex flex-col items-center justify-center py-20 px-4 text-center relative overflow-hidden">
         {/* Animated rising line chart background */}
-        <svg 
+        <svg
           className="absolute inset-0 w-full h-full pointer-events-none opacity-[4%]"
           viewBox="0 0 1200 600"
           preserveAspectRatio="xMidYMid slice"
         >
           <defs>
             <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#0A2540" stopOpacity="0.3"/>
-              <stop offset="100%" stopColor="#0A2540" stopOpacity="0"/>
+              <stop offset="0%" stopColor="#0A2540" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#0A2540" stopOpacity="0" />
             </linearGradient>
           </defs>
           <motion.path
@@ -40,7 +41,7 @@ export default function Home() {
             transition={{ duration: 4, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
           />
         </svg>
-        
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -51,7 +52,7 @@ export default function Home() {
             <span className="flex h-2 w-2 rounded-full bg-secondary mr-2 animate-pulse"></span>
             Your Trusted Mutual Fund Investment Partner
           </div>
-          
+
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-widest mb-6 text-primary leading-tight font-serif uppercase">
             Klarity Edge LLP
           </h1>
@@ -61,7 +62,7 @@ export default function Home() {
           <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-8 text-gray-800 leading-tight">
             Wealth that compounds while you live your life.
           </h3>
-          
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
             <Link
               href="/contact"
@@ -133,7 +134,7 @@ export default function Home() {
             </motion.div>
           ))}
         </div>
-        
+
         <div className="mt-16 text-center">
           <p className="text-primary font-bold tracking-widest uppercase text-sm flex items-center justify-center gap-4">
             Clarity Today <span className="text-secondary text-xl">•</span> Prosperity Tomorrow
@@ -142,27 +143,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What is a SIP? */}
-      <section className="w-full max-w-4xl mx-auto px-4 py-16 mb-16 z-10">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="glass-card p-10 md:p-14 text-center rounded-3xl border border-secondary/20 relative overflow-hidden"
-        >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-full blur-[80px] -mr-32 -mt-32"></div>
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -ml-32 -mb-32"></div>
-          
-          <div className="inline-flex items-center justify-center p-3 bg-secondary/10 text-secondary rounded-full mb-6">
-            <HelpCircle size={28} />
-          </div>
-          <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6 font-serif">What is a SIP?</h2>
-          <p className="text-lg md:text-xl text-gray-800 leading-relaxed max-w-2xl mx-auto font-medium">
-            A Systematic Investment Plan (SIP) allows you to invest a fixed amount regularly into mutual funds. By investing consistently every month, you average out market volatility and let the power of compounding build substantial wealth over time.
-          </p>
-        </motion.div>
-      </section>
+      {/* Rotating Financial Concepts Carousel */}
+      <EducationCarousel />
 
     </div>
   );
