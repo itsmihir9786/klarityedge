@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import CalculatorInput from "./CalculatorInput";
+import SliderInput from "./SliderInput";
 import ResultCard from "./ResultCard";
 import { calculateRetirement, RetirementInputs } from "@/utils/calculators/retirementCalculator";
 
@@ -24,7 +24,7 @@ export default function RetirementCalculator() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Inputs */}
         <div className="space-y-6">
-          <CalculatorInput
+          <SliderInput
             label="Monthly Income"
             value={inputs.monthlyIncome}
             onChange={(v) => setInputs({ ...inputs, monthlyIncome: v })}
@@ -33,7 +33,7 @@ export default function RetirementCalculator() {
             step={5000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Monthly Expenses (incl. EMIs)"
             value={inputs.monthlyExpenses}
             onChange={(v) => setInputs({ ...inputs, monthlyExpenses: v })}
@@ -42,16 +42,16 @@ export default function RetirementCalculator() {
             step={1000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Years to Retirement"
             value={inputs.yearsToRetirement}
             onChange={(v) => setInputs({ ...inputs, yearsToRetirement: v })}
             min={1}
             max={50}
             step={1}
-            suffix=" years"
+            suffix="yrs"
           />
-          <CalculatorInput
+          <SliderInput
             label="Inflation Rate"
             value={inputs.inflationRate}
             onChange={(v) => setInputs({ ...inputs, inflationRate: v })}
@@ -61,7 +61,7 @@ export default function RetirementCalculator() {
             suffix="%"
             decimals={1}
           />
-          <CalculatorInput
+          <SliderInput
             label="Expected SIP Return"
             value={inputs.expectedSIPReturn}
             onChange={(v) => setInputs({ ...inputs, expectedSIPReturn: v })}
@@ -71,7 +71,7 @@ export default function RetirementCalculator() {
             suffix="%"
             decimals={1}
           />
-          <CalculatorInput
+          <SliderInput
             label="Safe Withdrawal Rate"
             value={inputs.safeWithdrawalRate}
             onChange={(v) => setInputs({ ...inputs, safeWithdrawalRate: v })}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import CalculatorInput from "./CalculatorInput";
+import SliderInput from "./SliderInput";
 import ResultCard from "./ResultCard";
 import { calculateELSS, ELSSInputs } from "@/utils/calculators/elssCalculator";
 
@@ -22,7 +22,7 @@ export default function ELSSCalculator() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Inputs */}
         <div className="space-y-6">
-          <CalculatorInput
+          <SliderInput
             label="Annual ELSS Investment"
             value={inputs.annualInvestment}
             onChange={(v) => setInputs({ ...inputs, annualInvestment: v })}
@@ -31,7 +31,7 @@ export default function ELSSCalculator() {
             step={1000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Tax Slab"
             value={inputs.taxSlab}
             onChange={(v) => setInputs({ ...inputs, taxSlab: v })}
@@ -40,7 +40,7 @@ export default function ELSSCalculator() {
             step={5}
             suffix="%"
           />
-          <CalculatorInput
+          <SliderInput
             label="Expected Return"
             value={inputs.expectedReturn}
             onChange={(v) => setInputs({ ...inputs, expectedReturn: v })}
@@ -50,14 +50,14 @@ export default function ELSSCalculator() {
             suffix="%"
             decimals={1}
           />
-          <CalculatorInput
+          <SliderInput
             label="Investment Period"
             value={inputs.years}
             onChange={(v) => setInputs({ ...inputs, years: v })}
             min={3}
             max={20}
             step={1}
-            suffix=" years"
+            suffix="yrs"
           />
         </div>
 

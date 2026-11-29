@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import CalculatorInput from "./CalculatorInput";
+import SliderInput from "./SliderInput";
 import ResultCard from "./ResultCard";
 import { calculateSWP, SWPInputs } from "@/utils/calculators/swpCalculator";
 import { formatCurrency } from "@/utils/formatCurrency";
@@ -23,7 +23,7 @@ export default function SWPCalculator() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Inputs */}
         <div className="space-y-6">
-          <CalculatorInput
+          <SliderInput
             label="Initial Investment"
             value={inputs.initialInvestment}
             onChange={(v) => setInputs({ ...inputs, initialInvestment: v })}
@@ -32,7 +32,7 @@ export default function SWPCalculator() {
             step={10000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Monthly Withdrawal"
             value={inputs.monthlyWithdrawal}
             onChange={(v) => setInputs({ ...inputs, monthlyWithdrawal: v })}
@@ -41,7 +41,7 @@ export default function SWPCalculator() {
             step={1000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Expected Annual Return"
             value={inputs.annualReturn}
             onChange={(v) => setInputs({ ...inputs, annualReturn: v })}
@@ -51,14 +51,14 @@ export default function SWPCalculator() {
             suffix="%"
             decimals={1}
           />
-          <CalculatorInput
+          <SliderInput
             label="Withdrawal Period"
             value={inputs.years}
             onChange={(v) => setInputs({ ...inputs, years: v })}
             min={1}
             max={35}
             step={1}
-            suffix=" years"
+            suffix="yrs"
           />
         </div>
 

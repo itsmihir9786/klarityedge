@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import CalculatorInput from "./CalculatorInput";
+import SliderInput from "./SliderInput";
 import ResultCard from "./ResultCard";
 import { calculateLumpsum, LumpsumInputs } from "@/utils/calculators/lumpsumCalculator";
 import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
@@ -22,7 +22,7 @@ export default function LumpsumCalculator() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Inputs */}
         <div className="space-y-6">
-          <CalculatorInput
+          <SliderInput
             label="Investment Amount"
             value={inputs.investmentAmount}
             onChange={(v) => setInputs({ ...inputs, investmentAmount: v })}
@@ -31,7 +31,7 @@ export default function LumpsumCalculator() {
             step={1000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Expected Annual Return"
             value={inputs.annualReturn}
             onChange={(v) => setInputs({ ...inputs, annualReturn: v })}
@@ -41,14 +41,14 @@ export default function LumpsumCalculator() {
             suffix="%"
             decimals={1}
           />
-          <CalculatorInput
+          <SliderInput
             label="Investment Period"
             value={inputs.years}
             onChange={(v) => setInputs({ ...inputs, years: v })}
             min={1}
             max={40}
             step={1}
-            suffix=" years"
+            suffix="yrs"
           />
         </div>
 

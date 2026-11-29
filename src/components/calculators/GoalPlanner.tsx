@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import CalculatorInput from "./CalculatorInput";
+import SliderInput from "./SliderInput";
 import ResultCard from "./ResultCard";
 import { calculateGoalPlanner, GoalPlannerInputs } from "@/utils/calculators/goalPlanner";
 
@@ -22,7 +22,7 @@ export default function GoalPlanner() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Inputs */}
         <div className="space-y-6">
-          <CalculatorInput
+          <SliderInput
             label="Target Amount"
             value={inputs.targetAmount}
             onChange={(v) => setInputs({ ...inputs, targetAmount: v })}
@@ -31,16 +31,16 @@ export default function GoalPlanner() {
             step={50000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Time to Goal"
             value={inputs.years}
             onChange={(v) => setInputs({ ...inputs, years: v })}
             min={1}
             max={40}
             step={1}
-            suffix=" years"
+            suffix="yrs"
           />
-          <CalculatorInput
+          <SliderInput
             label="Expected Annual Return"
             value={inputs.annualReturn}
             onChange={(v) => setInputs({ ...inputs, annualReturn: v })}
@@ -50,7 +50,7 @@ export default function GoalPlanner() {
             suffix="%"
             decimals={1}
           />
-          <CalculatorInput
+          <SliderInput
             label="Existing Savings"
             value={inputs.existingSavings}
             onChange={(v) => setInputs({ ...inputs, existingSavings: v })}

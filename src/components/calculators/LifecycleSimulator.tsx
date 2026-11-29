@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import CalculatorInput from "./CalculatorInput";
+import SliderInput from "./SliderInput";
 import ResultCard from "./ResultCard";
 import { calculateLifecycle, LifecycleInputs } from "@/utils/calculators/lifecycleCalculator";
 import { formatCurrency } from "@/utils/formatCurrency";
@@ -35,7 +35,7 @@ export default function LifecycleSimulator() {
           Phase 1: Accumulation (SIP)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <CalculatorInput
+          <SliderInput
             label="Monthly SIP Amount"
             value={inputs.monthlySIP}
             onChange={(v) => setInputs({ ...inputs, monthlySIP: v })}
@@ -44,7 +44,7 @@ export default function LifecycleSimulator() {
             step={1000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Expected Return"
             value={inputs.accumulationReturn}
             onChange={(v) => setInputs({ ...inputs, accumulationReturn: v })}
@@ -54,14 +54,14 @@ export default function LifecycleSimulator() {
             suffix="%"
             decimals={1}
           />
-          <CalculatorInput
+          <SliderInput
             label="Years to Retirement"
             value={inputs.yearsToRetirement}
             onChange={(v) => setInputs({ ...inputs, yearsToRetirement: v })}
             min={1}
             max={50}
             step={1}
-            suffix=" years"
+            suffix="yrs"
           />
         </div>
       </div>
@@ -72,7 +72,7 @@ export default function LifecycleSimulator() {
           Phase 2: Current Picture (Informational)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <CalculatorInput
+          <SliderInput
             label="Current Monthly Income"
             value={inputs.currentMonthlyIncome}
             onChange={(v) => setInputs({ ...inputs, currentMonthlyIncome: v })}
@@ -81,7 +81,7 @@ export default function LifecycleSimulator() {
             step={5000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Income Growth Rate"
             value={inputs.incomeGrowthRate}
             onChange={(v) => setInputs({ ...inputs, incomeGrowthRate: v })}
@@ -90,7 +90,7 @@ export default function LifecycleSimulator() {
             step={1}
             suffix="%"
           />
-          <CalculatorInput
+          <SliderInput
             label="Current Monthly Expenses"
             value={inputs.currentMonthlyExpenses}
             onChange={(v) => setInputs({ ...inputs, currentMonthlyExpenses: v })}
@@ -99,7 +99,7 @@ export default function LifecycleSimulator() {
             step={1000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Of Which, Monthly EMI"
             value={inputs.monthlyEMI}
             onChange={(v) => setInputs({ ...inputs, monthlyEMI: v })}
@@ -108,7 +108,7 @@ export default function LifecycleSimulator() {
             step={1000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Inflation Rate"
             value={inputs.inflationRate}
             onChange={(v) => setInputs({ ...inputs, inflationRate: v })}
@@ -127,7 +127,7 @@ export default function LifecycleSimulator() {
           Phase 3: Decumulation (SWP)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <CalculatorInput
+          <SliderInput
             label="Starting Monthly Withdrawal"
             value={inputs.startingWithdrawal}
             onChange={(v) => setInputs({ ...inputs, startingWithdrawal: v })}
@@ -136,7 +136,7 @@ export default function LifecycleSimulator() {
             step={1000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Post-Retirement Return"
             value={inputs.postRetirementReturn}
             onChange={(v) => setInputs({ ...inputs, postRetirementReturn: v })}
@@ -146,7 +146,7 @@ export default function LifecycleSimulator() {
             suffix="%"
             decimals={1}
           />
-          <CalculatorInput
+          <SliderInput
             label="Withdrawal Escalation"
             value={inputs.withdrawalEscalation}
             onChange={(v) => setInputs({ ...inputs, withdrawalEscalation: v })}
@@ -155,7 +155,7 @@ export default function LifecycleSimulator() {
             step={1}
             suffix="%"
           />
-          <CalculatorInput
+          <SliderInput
             label="Annual One-Time Expense"
             value={inputs.annualOneTimeExpense}
             onChange={(v) => setInputs({ ...inputs, annualOneTimeExpense: v })}
@@ -164,7 +164,7 @@ export default function LifecycleSimulator() {
             step={10000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="One-Time Expense Escalation"
             value={inputs.oneTimeExpenseEscalation}
             onChange={(v) => setInputs({ ...inputs, oneTimeExpenseEscalation: v })}

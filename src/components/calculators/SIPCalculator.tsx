@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import CalculatorInput from "./CalculatorInput";
+import SliderInput from "./SliderInput";
 import ResultCard from "./ResultCard";
 import { calculateSIP, SIPInputs } from "@/utils/calculators/sipCalculator";
 import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
@@ -23,7 +23,7 @@ export default function SIPCalculator() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Inputs */}
         <div className="space-y-6">
-          <CalculatorInput
+          <SliderInput
             label="Monthly SIP Amount"
             value={inputs.monthlyAmount}
             onChange={(v) => setInputs({ ...inputs, monthlyAmount: v })}
@@ -32,7 +32,7 @@ export default function SIPCalculator() {
             step={500}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Expected Annual Return"
             value={inputs.annualReturn}
             onChange={(v) => setInputs({ ...inputs, annualReturn: v })}
@@ -42,16 +42,16 @@ export default function SIPCalculator() {
             suffix="%"
             decimals={1}
           />
-          <CalculatorInput
+          <SliderInput
             label="Investment Period"
             value={inputs.years}
             onChange={(v) => setInputs({ ...inputs, years: v })}
             min={1}
             max={40}
             step={1}
-            suffix=" years"
+            suffix="yrs"
           />
-          <CalculatorInput
+          <SliderInput
             label="Annual Step-up"
             value={inputs.annualStepUp}
             onChange={(v) => setInputs({ ...inputs, annualStepUp: v })}

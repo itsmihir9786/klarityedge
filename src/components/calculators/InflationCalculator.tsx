@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import CalculatorInput from "./CalculatorInput";
+import SliderInput from "./SliderInput";
 import ResultCard from "./ResultCard";
 import { calculateInflation, InflationInputs } from "@/utils/calculators/inflationCalculator";
 import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
@@ -23,7 +23,7 @@ export default function InflationCalculator() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Inputs */}
         <div className="space-y-6">
-          <CalculatorInput
+          <SliderInput
             label="Investment Amount"
             value={inputs.investmentAmount}
             onChange={(v) => setInputs({ ...inputs, investmentAmount: v })}
@@ -32,7 +32,7 @@ export default function InflationCalculator() {
             step={1000}
             prefix="₹"
           />
-          <CalculatorInput
+          <SliderInput
             label="Nominal Annual Return"
             value={inputs.nominalReturn}
             onChange={(v) => setInputs({ ...inputs, nominalReturn: v })}
@@ -42,7 +42,7 @@ export default function InflationCalculator() {
             suffix="%"
             decimals={1}
           />
-          <CalculatorInput
+          <SliderInput
             label="Inflation Rate"
             value={inputs.inflationRate}
             onChange={(v) => setInputs({ ...inputs, inflationRate: v })}
@@ -52,14 +52,14 @@ export default function InflationCalculator() {
             suffix="%"
             decimals={1}
           />
-          <CalculatorInput
+          <SliderInput
             label="Investment Period"
             value={inputs.years}
             onChange={(v) => setInputs({ ...inputs, years: v })}
             min={1}
             max={40}
             step={1}
-            suffix=" years"
+            suffix="yrs"
           />
         </div>
 
