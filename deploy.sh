@@ -59,11 +59,12 @@ else
   echo -e "${GREEN}✔ package.json unchanged. Skipping npm install for faster deployment.${NC}\n"
 fi
 
-# 3. Prisma Client generation & database migrations
-echo -e "${YELLOW}▶ Step 3/5: Running Prisma generate & database migrations...${NC}"
-npx prisma generate
+# 3. Database migrations & Prisma Client generation (must run before build)
+echo -e "${YELLOW}▶ Step 3/5: Applying Prisma database migrations & generating client...${NC}"
 npx prisma migrate deploy
-echo -e "${GREEN}✔ Prisma Client generated and migrations applied.${NC}\n"
+npx prisma migrate status
+npx prisma generate
+echo -e "${GREEN}✔ Database schema synced and Prisma Client generated.${NC}\n"
 
 # 4. Build Next.js application
 echo -e "${YELLOW}▶ Step 4/5: Building Next.js production bundle...${NC}"

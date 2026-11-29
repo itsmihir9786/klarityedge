@@ -96,13 +96,18 @@ sudo apt install -y phpmyadmin php-mbstring php-zip php-gd php-json php-curl
 ```
 During installation, select `apache2` (or configure for Nginx) and say "Yes" to using `dbconfig-common`. Access it via `http://your_server_ip/phpmyadmin` to browse the `Lead` table.
 
-### 4. Build the Application
-On your VPS, navigate to the project directory and build the Next.js app:
+### 4. Apply Database Migrations & Build the Application
+On your VPS, navigate to the project directory, back up the database, apply pending Prisma migrations (never skip this when `prisma/schema.prisma` changes), and build the Next.js app:
 ```bash
+# Optional safety backup before applying migrations
+mysqldump -u klarityuser -p klarityedge > ~/klarityedge_backup_$(date +%F_%H%M%S).sql
+
 npm install
+npx prisma migrate deploy
 npx prisma generate
 npm run build
 ```
+> **Note:** On subsequent updates, run `./deploy.sh` on the VPS so `git pull`, `npm install`, `npx prisma migrate deploy`, `npx prisma migrate status`, `npx prisma generate`, `npm run build`, and `pm2 restart` always run together in order. If you also deploy to Vercel, note that `vercel build` runs `prisma generate && next build` only—you must still run `npx prisma migrate deploy` against your production database.
 
 ### 5. Start with PM2
 Start the Next.js server using PM2 so it runs in the background and restarts on crashes or server reboots:
