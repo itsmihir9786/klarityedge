@@ -56,9 +56,10 @@ export const sendEmail = async ({ to, subject, html }: { to: string; subject: st
         );
         console.log(`[Email] Successfully sent via SMTP (smtpout.secureserver.net) to ${to} (Message ID: ${info.messageId})`);
         return { success: true, provider: 'smtp', messageId: info.messageId };
-      } catch (smtpError: any) {
-        console.error(`[Email] Primary SMTP send failed for ${to}:`, smtpError?.message || smtpError);
-        if (smtpError?.stack) {
+      } catch (smtpError: unknown) {
+        const message = smtpError instanceof Error ? smtpError.message : String(smtpError);
+        console.error(`[Email] Primary SMTP send failed for ${to}:`, message);
+        if (smtpError instanceof Error && smtpError.stack) {
           console.error(`[Email] SMTP error stack:`, smtpError.stack);
         }
       }
@@ -86,8 +87,9 @@ export const sendEmail = async ({ to, subject, html }: { to: string; subject: st
         return { success: true, provider: 'resend', messageId: resendResult.data.id };
       }
       console.error(`[Email] Resend fallback failed:`, resendResult.error);
-    } catch (resendError: any) {
-      console.error(`[Email] Resend fallback attempt failed:`, resendError?.message || resendError);
+    } catch (resendError: unknown) {
+      const message = resendError instanceof Error ? resendError.message : String(resendError);
+      console.error(`[Email] Resend fallback attempt failed:`, message);
     }
   }
 

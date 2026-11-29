@@ -21,6 +21,7 @@ export async function POST(req: Request) {
         fullname: validatedData.fullname,
         email: validatedData.email,
         phone: validatedData.phone,
+        source: "contact",
       },
     });
 
@@ -64,11 +65,11 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ success: true, lead }, { status: 201 });
-  } catch (error: any) {
+  } catch (error: unknown) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: "Invalid data provided." }, { status: 400 });
     }
-    if (error.code === 'P2002') {
+    if (typeof error === "object" && error !== null && "code" in error && (error as { code?: string }).code === 'P2002') {
       return NextResponse.json({ error: "This email is already registered." }, { status: 400 });
     }
     console.error("Signup error:", error);
