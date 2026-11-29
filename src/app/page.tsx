@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, TrendingUp, Shield, Percent, Users, Umbrella, Target, BookOpen, Crown, RefreshCw } from "lucide-react";
 import EducationCarousel from "@/components/home/EducationCarousel";
+import WealthStrategiesSection from "@/components/home/WealthStrategiesSection";
 import WhatsAppMenu from "@/components/WhatsAppMenu";
 
 export default function Home() {
@@ -144,6 +145,9 @@ export default function Home() {
           <div className="w-2 h-2 rotate-45 bg-secondary mx-auto mt-4"></div>
         </div>
       </section>
+
+      {/* Wealth Management Strategies Section */}
+      <WealthStrategiesSection />
 
       {/* Rotating Financial Concepts Carousel */}
       <EducationCarousel />
