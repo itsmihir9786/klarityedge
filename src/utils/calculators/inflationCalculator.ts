@@ -25,7 +25,6 @@ export interface InflationResult {
 export function calculateInflation(inputs: InflationInputs): InflationResult {
   const { investmentAmount, nominalReturn, inflationRate, years } = inputs;
   const monthlyNominalRate = nominalReturn / 12 / 100;
-  const monthlyInflationRate = inflationRate / 12 / 100;
   const totalMonths = years * 12;
 
   // Calculate nominal value

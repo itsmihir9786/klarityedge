@@ -80,7 +80,7 @@ export default function TestimonialsPage() {
             </div>
             
             <p className="text-lg text-gray-700 mb-8 italic relative z-10">
-              "{testimonial.quote}"
+              &ldquo;{testimonial.quote}&rdquo;
             </p>
             
             <div className="flex items-center">

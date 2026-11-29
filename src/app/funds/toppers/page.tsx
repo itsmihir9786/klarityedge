@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Trophy, TrendingUp, Medal } from "lucide-react";
+import { Trophy, Medal } from "lucide-react";
 import Link from "next/link";
 import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 interface ResultCardProps {
   label: string;

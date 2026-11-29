@@ -3,8 +3,7 @@
 import { useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import ResultCard from "./ResultCard";
-import { calculateELSS, ELSSInputs, ELSSResult } from "@/utils/calculators/elssCalculator";
-import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
+import { calculateELSS, ELSSInputs } from "@/utils/calculators/elssCalculator";
 
 export default function ELSSCalculator() {
   const [inputs, setInputs] = useState<ELSSInputs>({

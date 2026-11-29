@@ -3,8 +3,7 @@
 import { useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import ResultCard from "./ResultCard";
-import { calculateRetirement, RetirementInputs, RetirementResult } from "@/utils/calculators/retirementCalculator";
-import { formatCurrency } from "@/utils/formatCurrency";
+import { calculateRetirement, RetirementInputs } from "@/utils/calculators/retirementCalculator";
 
 export default function RetirementCalculator() {
   const [inputs, setInputs] = useState<RetirementInputs>({

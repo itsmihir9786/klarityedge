@@ -27,7 +27,7 @@ export default function MutualFundsPage() {
       >
         <h2 className="text-2xl font-bold text-primary mb-4">What is a Mutual Fund?</h2>
         <p className="text-gray-700 leading-relaxed mb-6">
-          A mutual fund is a financial vehicle made up of a pool of money collected from many investors to invest in securities like stocks, bonds, money market instruments, and other assets. Mutual funds are operated by professional money managers, who allocate the fund's assets and attempt to produce capital gains or income for the fund's investors.
+          A mutual fund is a financial vehicle made up of a pool of money collected from many investors to invest in securities like stocks, bonds, money market instruments, and other assets. Mutual funds are operated by professional money managers, who allocate the fund&apos;s assets and attempt to produce capital gains or income for the fund&apos;s investors.
         </p>
       </motion.div>
 

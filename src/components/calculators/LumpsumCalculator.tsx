@@ -3,7 +3,7 @@
 import { useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import ResultCard from "./ResultCard";
-import { calculateLumpsum, LumpsumInputs, LumpsumResult } from "@/utils/calculators/lumpsumCalculator";
+import { calculateLumpsum, LumpsumInputs } from "@/utils/calculators/lumpsumCalculator";
 import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
 
 export default function LumpsumCalculator() {

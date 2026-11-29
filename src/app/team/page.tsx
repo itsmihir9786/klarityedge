@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Link, Share2 } from "lucide-react";
 
 // Easily editable team data array
 const teamMembers = [

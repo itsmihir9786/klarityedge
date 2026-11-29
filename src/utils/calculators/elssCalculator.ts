@@ -17,7 +17,6 @@ export interface ELSSResult {
 export function calculateELSS(inputs: ELSSInputs): ELSSResult {
   const { annualInvestment, taxSlab, expectedReturn, years } = inputs;
   const monthlyRate = expectedReturn / 12 / 100;
-  const totalMonths = years * 12;
 
   // Calculate maturity value (assuming annual investment at start of each year)
   let maturityValue = 0;

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import ResultCard from "./ResultCard";
-import { calculateLifecycle, LifecycleInputs, LifecycleResult } from "@/utils/calculators/lifecycleCalculator";
+import { calculateLifecycle, LifecycleInputs } from "@/utils/calculators/lifecycleCalculator";
 import { formatCurrency } from "@/utils/formatCurrency";
 
 export default function LifecycleSimulator() {

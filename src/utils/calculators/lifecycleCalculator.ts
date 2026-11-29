@@ -63,7 +63,6 @@ export function calculateLifecycle(inputs: LifecycleInputs): LifecycleResult {
   // Phase 3: Decumulation (SWP simulation)
   const monthlyPostRetirementRate = postRetirementReturn / 12 / 100;
   const retirementYears = 30; // Simulate 30 years post-retirement
-  const retirementMonths = retirementYears * 12;
 
   let currentCorpus = corpusAtRetirement;
   let currentWithdrawal = startingWithdrawal;

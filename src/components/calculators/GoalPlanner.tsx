@@ -3,8 +3,7 @@
 import { useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import ResultCard from "./ResultCard";
-import { calculateGoalPlanner, GoalPlannerInputs, GoalPlannerResult } from "@/utils/calculators/goalPlanner";
-import { formatCurrency } from "@/utils/formatCurrency";
+import { calculateGoalPlanner, GoalPlannerInputs } from "@/utils/calculators/goalPlanner";
 
 export default function GoalPlanner() {
   const [inputs, setInputs] = useState<GoalPlannerInputs>({

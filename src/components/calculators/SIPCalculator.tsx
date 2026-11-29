@@ -3,7 +3,7 @@
 import { useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import ResultCard from "./ResultCard";
-import { calculateSIP, SIPInputs, SIPResult } from "@/utils/calculators/sipCalculator";
+import { calculateSIP, SIPInputs } from "@/utils/calculators/sipCalculator";
 import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
 
 export default function SIPCalculator() {
@@ -19,7 +19,7 @@ export default function SIPCalculator() {
   return (
     <div className="glass-card p-8">
       <h2 className="text-2xl font-bold text-gray-900 mb-6 font-serif">SIP Calculator</h2>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Inputs */}
         <div className="space-y-6">

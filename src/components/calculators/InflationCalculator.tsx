@@ -3,7 +3,7 @@
 import { useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import ResultCard from "./ResultCard";
-import { calculateInflation, InflationInputs, InflationResult } from "@/utils/calculators/inflationCalculator";
+import { calculateInflation, InflationInputs } from "@/utils/calculators/inflationCalculator";
 import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
 
 export default function InflationCalculator() {

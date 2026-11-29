@@ -3,7 +3,7 @@
 import { useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import ResultCard from "./ResultCard";
-import { calculateSWP, SWPInputs, SWPResult } from "@/utils/calculators/swpCalculator";
+import { calculateSWP, SWPInputs } from "@/utils/calculators/swpCalculator";
 import { formatCurrency } from "@/utils/formatCurrency";
 
 export default function SWPCalculator() {
