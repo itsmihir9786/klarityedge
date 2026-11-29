@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, TrendingUp, Shield, Percent, Users, Umbrella, Target, BookOpen, Crown, RefreshCw } from "lucide-react";
 import EducationCarousel from "@/components/home/EducationCarousel";
+import WhatsAppMenu from "@/components/WhatsAppMenu";
 
 export default function Home() {
   return (
@@ -77,6 +78,7 @@ export default function Home() {
             >
               Quick Questionnaire
             </Link>
+            <WhatsAppMenu variant="pill" />
           </div>
         </motion.div>
       </section>

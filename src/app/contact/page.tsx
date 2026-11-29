@@ -7,7 +7,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { isValidPhoneNumber } from "libphonenumber-js";
 import { motion } from "framer-motion";
-import { Loader2, CheckCircle2, MessageCircle, Send, ArrowRight } from "lucide-react";
+import { Loader2, CheckCircle2, Send } from "lucide-react";
+import WhatsAppMenu from "@/components/WhatsAppMenu";
 
 // Lead form schema
 const leadSchema = z.object({
@@ -42,11 +43,7 @@ export default function ContactPage() {
     handleSubmit: handleLeadSubmit,
     reset: resetLead,
     formState: { errors: leadErrors },
-    watch: watchLead
   } = useForm<LeadFormData>({ resolver: zodResolver(leadSchema), mode: "onChange" });
-
-  const leadName = watchLead("fullname");
-  const leadPhone = watchLead("phone");
 
   const onLeadSubmit = async (data: LeadFormData) => {
     setIsSubmittingLead(true);
@@ -97,12 +94,6 @@ export default function ContactPage() {
     } finally {
       setIsInquirySubmitting(false);
     }
-  };
-
-  const handleWhatsApp = () => {
-    const userIdentifier = leadName?.trim() || leadPhone?.trim() || "[Name/Number]";
-    const text = `Hi Klarity Edge, my name is ${userIdentifier}. I am interested in starting a SIP. Please guide me.`;
-    window.open(`https://wa.me/919137393038?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   return (
@@ -200,19 +191,7 @@ export default function ContactPage() {
         </div>
 
         {/* WhatsApp Direct Connect */}
-        <div 
-          onClick={handleWhatsApp}
-          className="glass-card p-6 border border-[#25D366]/30 bg-gradient-to-r from-[#25D366]/5 to-transparent cursor-pointer hover:bg-[#25D366]/10 transition-colors flex items-center justify-between group"
-        >
-          <div>
-            <h3 className="text-[#25D366] font-bold text-lg flex items-center gap-2">
-              <MessageCircle size={24} className="group-hover:scale-110 transition-transform" />
-              Connect directly via WhatsApp
-            </h3>
-            <p className="text-gray-600 text-sm mt-1">Get instant answers from our advisory team.</p>
-          </div>
-          <ArrowRight className="text-[#25D366] group-hover:translate-x-1 transition-transform" />
-        </div>
+        <WhatsAppMenu variant="card" />
       </motion.div>
 
       {/* Right Column: Inquiry */}
