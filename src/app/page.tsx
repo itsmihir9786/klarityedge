@@ -6,6 +6,7 @@ import { ArrowRight, TrendingUp, Shield, Percent, Users, Umbrella, Target, BookO
 import EducationCarousel from "@/components/home/EducationCarousel";
 import WealthStrategiesSection from "@/components/home/WealthStrategiesSection";
 import CertifiedDistributorsSection from "@/components/CertifiedDistributorsSection";
+import TestimonialsShowcase from "@/components/TestimonialsShowcase";
 import WhatsAppMenu from "@/components/WhatsAppMenu";
 
 export default function Home() {
@@ -155,6 +156,9 @@ export default function Home() {
 
       {/* Rotating Financial Concepts Carousel */}
       <EducationCarousel />
+
+      {/* Client Testimonials Highlight */}
+      <TestimonialsShowcase compact />
 
     </div>
   );
