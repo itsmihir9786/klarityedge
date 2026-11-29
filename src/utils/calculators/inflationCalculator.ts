@@ -37,7 +37,10 @@ export function calculateInflation(inputs: InflationInputs): InflationResult {
   const realValue = nominalValue / Math.pow(1 + inflationRate / 100, years);
 
   // Calculate CAGRs
-  const nominalCAGR = (Math.pow(nominalValue / investmentAmount, 1 / years) - 1) * 100;
+  const nominalCAGR =
+    investmentAmount > 0 && years > 0 && nominalValue > 0
+      ? (Math.pow(nominalValue / investmentAmount, 1 / years) - 1) * 100
+      : 0;
   const realCAGR = ((1 + nominalReturn / 100) / (1 + inflationRate / 100) - 1) * 100;
 
   // Inflation erosion

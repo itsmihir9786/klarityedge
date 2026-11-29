@@ -56,7 +56,10 @@ export function calculateSIP(inputs: SIPInputs): SIPResult {
 
   const wealthGain = corpus - totalInvested;
   const absoluteReturns = totalInvested > 0 ? (wealthGain / totalInvested) * 100 : 0;
-  const xirr = years > 0 ? (Math.pow(corpus / totalInvested, 1 / years) - 1) * 100 : 0;
+  const xirr =
+    years > 0 && totalInvested > 0 && corpus > 0
+      ? (Math.pow(corpus / totalInvested, 1 / years) - 1) * 100
+      : 0;
 
   return {
     totalCorpus: Math.round(corpus),

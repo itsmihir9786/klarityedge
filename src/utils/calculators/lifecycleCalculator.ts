@@ -105,6 +105,9 @@ export function calculateLifecycle(inputs: LifecycleInputs): LifecycleResult {
     }
 
     // Escalate withdrawal and one-time expense for next year
+    if (exhaustsInYear !== null) {
+      break;
+    }
     currentWithdrawal = currentWithdrawal * (1 + withdrawalEscalation / 100);
     currentAnnualExpense = currentAnnualExpense * (1 + oneTimeExpenseEscalation / 100);
   }

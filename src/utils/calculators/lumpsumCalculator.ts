@@ -35,7 +35,10 @@ export function calculateLumpsum(inputs: LumpsumInputs): LumpsumResult {
     if (month % 12 === 0) {
       const year = month / 12;
       const gain = value - investmentAmount;
-      const cagr = (Math.pow(value / investmentAmount, 1 / year) - 1) * 100;
+      const cagr =
+        investmentAmount > 0 && value > 0
+          ? (Math.pow(value / investmentAmount, 1 / year) - 1) * 100
+          : 0;
       
       yearlyData.push({
         year,
@@ -47,7 +50,8 @@ export function calculateLumpsum(inputs: LumpsumInputs): LumpsumResult {
   }
 
   const totalGain = value - investmentAmount;
-  const absoluteReturns = (totalGain / investmentAmount) * 100;
+  const absoluteReturns =
+    investmentAmount > 0 ? (totalGain / investmentAmount) * 100 : 0;
 
   // Conservative (8%) and Aggressive (18%) comparisons
   const conservativeRate = 8 / 12 / 100;

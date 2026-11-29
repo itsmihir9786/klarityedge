@@ -31,31 +31,45 @@ export function calculateSWP(inputs: SWPInputs): SWPResult {
   const yearlyData: SWPYearData[] = [];
 
   let exhaustsIn: { year: number; month: number } | null = null;
+  let yearOpeningBalance = initialInvestment;
+  let yearWithdrawn = 0;
 
   for (let month = 1; month <= totalMonths; month++) {
+    if ((month - 1) % 12 === 0) {
+      yearOpeningBalance = balance;
+      yearWithdrawn = 0;
+    }
+
     // Withdraw first
-    const withdrawal = Math.min(monthlyWithdrawal, balance);
+    const withdrawal = Math.min(monthlyWithdrawal, Math.max(0, balance));
     balance -= withdrawal;
     totalWithdrawn += withdrawal;
+    yearWithdrawn += withdrawal;
 
     // Grow remaining balance
     balance = balance * (1 + monthlyRate);
 
-    // Record yearly data
+    // Check if exhausted
+    if (balance <= 0 && !exhaustsIn) {
+      exhaustsIn = { year: Math.ceil(month / 12), month: month % 12 || 12 };
+      yearlyData.push({
+        year: Math.ceil(month / 12),
+        openingBalance: Math.round(yearOpeningBalance),
+        withdrawn: Math.round(yearWithdrawn),
+        closingBalance: 0,
+      });
+      break;
+    }
+
+    // Record yearly data at year-end
     if (month % 12 === 0) {
       const year = month / 12;
       yearlyData.push({
         year,
-        openingBalance: Math.round(yearlyData[year - 2]?.closingBalance || initialInvestment),
-        withdrawn: Math.round(withdrawal * 12),
+        openingBalance: Math.round(yearOpeningBalance),
+        withdrawn: Math.round(yearWithdrawn),
         closingBalance: Math.round(balance),
       });
-    }
-
-    // Check if exhausted
-    if (balance <= 0 && !exhaustsIn) {
-      exhaustsIn = { year: Math.ceil(month / 12), month: month % 12 || 12 };
-      break;
     }
   }
 
