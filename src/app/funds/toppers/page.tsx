@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Trophy, Medal } from "lucide-react";
+import { Trophy, Medal, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
 
@@ -30,22 +30,33 @@ const periods = [
 export default function ToppersPage() {
   const [funds, setFunds] = useState<Fund[]>([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [asOf, setAsOf] = useState<string | null>(null);
+  const [isStale, setIsStale] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("LargeCap");
   const [selectedPeriod, setSelectedPeriod] = useState<string>("return1Y");
 
   useEffect(() => {
-    fetchFunds();
+    fetchFunds(false);
   }, []);
 
-  async function fetchFunds() {
+  async function fetchFunds(forceRefresh = false) {
+    if (forceRefresh) setRefreshing(true);
     try {
-      const response = await fetch("/api/funds");
+      const response = await fetch(forceRefresh ? "/api/funds?refresh=1" : "/api/funds");
       const data = await response.json();
-      setFunds(data);
+      const list = Array.isArray(data) ? data : data.funds ?? [];
+      setFunds(list);
+      if (!Array.isArray(data)) {
+        setAsOf(data.asOf ?? null);
+        setIsStale(Boolean(data.stale));
+      }
     } catch (error) {
       console.error("Failed to fetch funds:", error);
+      setIsStale(true);
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   }
 
@@ -79,6 +90,32 @@ export default function ToppersPage() {
         <p className="text-xl text-gray-700 max-w-2xl mx-auto">
           Top-performing funds by category and time period
         </p>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface border border-gray-200 text-gray-700 font-medium">
+            Data as of{" "}
+            {asOf
+              ? new Date(asOf).toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })
+              : "Latest available"}
+          </span>
+          {isStale && (
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-medium">
+              Showing last known data
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => fetchFunds(true)}
+            disabled={refreshing || loading}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-white hover:bg-surface text-primary font-medium transition-colors disabled:opacity-60"
+          >
+            <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} aria-hidden="true" />
+            {refreshing ? "Refreshing..." : "Refresh"}
+          </button>
+        </div>
       </motion.div>
 
       {/* Filters */}
@@ -97,11 +134,10 @@ export default function ToppersPage() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    selectedCategory === cat
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${selectedCategory === cat
                       ? "bg-primary text-white"
                       : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
+                    }`}
                   suppressHydrationWarning
                 >
                   {cat}
@@ -118,11 +154,10 @@ export default function ToppersPage() {
                 <button
                   key={period.key}
                   onClick={() => setSelectedPeriod(period.key)}
-                  className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    selectedPeriod === period.key
+                  className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${selectedPeriod === period.key
                       ? "bg-secondary text-white"
                       : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
+                    }`}
                   suppressHydrationWarning
                 >
                   {period.label}
@@ -191,11 +226,10 @@ export default function ToppersPage() {
                     <td className="py-4 px-6 text-right text-gray-900 font-medium">
                       {fund.metrics?.navLatest ? formatCurrency(parseFloat(fund.metrics.navLatest)) : "N/A"}
                     </td>
-                    <td className={`py-4 px-6 text-right font-bold text-lg ${
-                      (fund.metrics?.[selectedPeriod as keyof typeof fund.metrics] as number | null || 0) >= 0
+                    <td className={`py-4 px-6 text-right font-bold text-lg ${(fund.metrics?.[selectedPeriod as keyof typeof fund.metrics] as number | null || 0) >= 0
                         ? "text-green-600"
                         : "text-red-600"
-                    }`}>
+                      }`}>
                       {formatPercentage(fund.metrics?.[selectedPeriod as keyof typeof fund.metrics] as number | null || 0)}
                     </td>
                     <td className="py-4 px-6 text-center">

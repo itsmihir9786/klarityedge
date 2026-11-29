@@ -1,31 +1,26 @@
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { getFundsList } from "@/lib/fundsService";
 
-const prisma = new PrismaClient();
+export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const funds = await prisma.fund.findMany({
-      where: { isActive: true },
-      include: {
-        metrics: {
-          select: {
-            navLatest: true,
-            return1Y: true,
-            return3Y: true,
-          },
-        },
-      },
-      orderBy: {
-        schemeName: "asc",
+    const { searchParams } = new URL(request.url);
+    const forceRefresh = searchParams.get("refresh") === "1";
+    const result = await getFundsList(forceRefresh);
+
+    return NextResponse.json(result, {
+      headers: {
+        "Cache-Control": forceRefresh
+          ? "no-store"
+          : "public, s-maxage=14400, stale-while-revalidate=86400",
       },
     });
-
-    return NextResponse.json(funds);
   } catch (error) {
     console.error("Error fetching funds:", error);
-    return NextResponse.json({ error: "Failed to fetch funds" }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
+    return NextResponse.json(
+      { funds: [], asOf: null, stale: true, error: "Failed to fetch funds" },
+      { status: 500 }
+    );
   }
 }

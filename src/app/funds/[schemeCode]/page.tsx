@@ -70,6 +70,10 @@ export default function FundDetailPage({ params }: { params: Promise<{ schemeCod
   async function fetchFundDetail() {
     try {
       const response = await fetch(`/api/funds/${resolvedParams.schemeCode}`);
+      if (!response.ok) {
+        setFund(null);
+        return;
+      }
       const data = await response.json();
       setFund(data);
     } catch (error) {
@@ -174,9 +178,19 @@ export default function FundDetailPage({ params }: { params: Promise<{ schemeCod
           href="/funds"
           className="inline-flex items-center text-gray-600 hover:text-primary mb-4 transition-colors"
         >
-          <ArrowLeft size={20} className="mr-2" />
+          <ArrowLeft size={18} className="mr-2" />
           Back to Funds
         </Link>
+        {fund.metrics?.navLatestDate && (
+          <p className="text-xs font-medium text-gray-500 mb-2">
+            Data as of{" "}
+            {new Date(fund.metrics.navLatestDate).toLocaleDateString("en-IN", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+            })}
+          </p>
+        )}
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2 font-serif">{fund.schemeName}</h1>
         <div className="flex flex-wrap gap-4 text-sm text-gray-600">
           <span>{fund.amcName}</span>

@@ -84,7 +84,7 @@ function CompareFundsContent() {
   async function addFundToCompare(schemeCode: string) {
     const stored = localStorage.getItem("fundComparison");
     const currentCodes = stored ? JSON.parse(stored) : [];
-    
+
     if (!currentCodes.includes(schemeCode) && currentCodes.length < 4) {
       const newCodes = [...currentCodes, schemeCode];
       localStorage.setItem("fundComparison", JSON.stringify(newCodes));
@@ -95,7 +95,8 @@ function CompareFundsContent() {
   async function fetchFunds(schemeCodes: string[]) {
     try {
       const response = await fetch("/api/funds");
-      const allFunds = await response.json();
+      const data = await response.json();
+      const allFunds: Fund[] = Array.isArray(data) ? data : data.funds ?? [];
       const filteredFunds = allFunds.filter((f: Fund) => schemeCodes.includes(f.schemeCode));
       setFunds(filteredFunds);
     } catch (error) {
@@ -115,7 +116,7 @@ function CompareFundsContent() {
   function getBestValue(metricKey: string, higherIsBetter: boolean) {
     const values = funds.map(f => f.metrics?.[metricKey as keyof typeof f.metrics]).filter(v => v !== null && v !== undefined);
     if (values.length === 0) return null;
-    
+
     if (higherIsBetter) {
       return Math.max(...values as number[]);
     } else {
@@ -243,11 +244,10 @@ function CompareFundsContent() {
                   {funds.map(fund => (
                     <td
                       key={fund.id}
-                      className={`py-3 px-6 font-medium ${
-                        isBestValue(fund, metric.key, metric.higherIsBetter)
+                      className={`py-3 px-6 font-medium ${isBestValue(fund, metric.key, metric.higherIsBetter)
                           ? "bg-green-50 text-green-700"
                           : "text-gray-900"
-                      }`}
+                        }`}
                     >
                       {formatValue(fund.metrics?.[metric.key as keyof typeof fund.metrics] as number | null, metric.format)}
                     </td>
@@ -268,11 +268,10 @@ function CompareFundsContent() {
                   {funds.map(fund => (
                     <td
                       key={fund.id}
-                      className={`py-3 px-6 font-medium ${
-                        isBestValue(fund, metric.key, metric.higherIsBetter)
+                      className={`py-3 px-6 font-medium ${isBestValue(fund, metric.key, metric.higherIsBetter)
                           ? "bg-green-50 text-green-700"
                           : "text-gray-900"
-                      }`}
+                        }`}
                     >
                       {formatValue(fund.metrics?.[metric.key as keyof typeof fund.metrics] as number | null, metric.format)}
                     </td>

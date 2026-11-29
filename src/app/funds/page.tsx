@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Search, Filter, ArrowUpDown } from "lucide-react";
+import { Search, Filter, ArrowUpDown, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { formatCurrency, formatPercentage } from "@/utils/formatCurrency";
 
@@ -23,6 +23,9 @@ interface Fund {
 export default function FundsPage() {
   const [funds, setFunds] = useState<Fund[]>([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [asOf, setAsOf] = useState<string | null>(null);
+  const [isStale, setIsStale] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [selectedAMC, setSelectedAMC] = useState<string>("All");
@@ -30,36 +33,44 @@ export default function FundsPage() {
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
 
   const categories = ["All", "LargeCap", "MidCap", "SmallCap", "MultiCap", "FlexiCap", "ELSS", "Debt", "Hybrid", "Sectoral", "Index", "Other"];
-  
+
   const amcs = ["All", ...Array.from(new Set(funds.map(f => f.amcName)))];
 
   useEffect(() => {
-    fetchFunds();
+    fetchFunds(false);
   }, []);
 
-  async function fetchFunds() {
+  async function fetchFunds(forceRefresh = false) {
+    if (forceRefresh) setRefreshing(true);
     try {
-      const response = await fetch("/api/funds");
+      const response = await fetch(forceRefresh ? "/api/funds?refresh=1" : "/api/funds");
       const data = await response.json();
-      setFunds(data);
+      const list = Array.isArray(data) ? data : data.funds ?? [];
+      setFunds(list);
+      if (!Array.isArray(data)) {
+        setAsOf(data.asOf ?? null);
+        setIsStale(Boolean(data.stale));
+      }
     } catch (error) {
       console.error("Failed to fetch funds:", error);
+      setIsStale(true);
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   }
 
   const filteredFunds = funds
     .filter(fund => {
       const matchesSearch = fund.schemeName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           fund.amcName.toLowerCase().includes(searchTerm.toLowerCase());
+        fund.amcName.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesCategory = selectedCategory === "All" || fund.category === selectedCategory;
       const matchesAMC = selectedAMC === "All" || fund.amcName === selectedAMC;
       return matchesSearch && matchesCategory && matchesAMC;
     })
     .sort((a, b) => {
       let comparison = 0;
-      
+
       if (sortBy === "return1Y") {
         comparison = (a.metrics?.return1Y || 0) - (b.metrics?.return1Y || 0);
       } else if (sortBy === "return3Y") {
@@ -67,7 +78,7 @@ export default function FundsPage() {
       } else if (sortBy === "name") {
         comparison = a.schemeName.localeCompare(b.schemeName);
       }
-      
+
       return sortOrder === "asc" ? comparison : -comparison;
     });
 
@@ -85,6 +96,38 @@ export default function FundsPage() {
         <p className="text-xl text-gray-700 max-w-2xl mx-auto">
           Discover, analyze, and compare mutual funds with comprehensive metrics and historical data.
         </p>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface border border-gray-200 text-gray-700 font-medium">
+            Data as of{" "}
+            {asOf
+              ? new Date(asOf).toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })
+              : "Latest available"}
+          </span>
+          {isStale && (
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-medium">
+              Showing last known data
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => fetchFunds(true)}
+            disabled={refreshing || loading}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-white hover:bg-surface text-primary font-medium transition-colors disabled:opacity-60"
+          >
+            <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} aria-hidden="true" />
+            {refreshing ? "Refreshing..." : "Refresh"}
+          </button>
+          <Link
+            href="/funds/toppers"
+            className="inline-flex items-center px-3 py-1 rounded-full bg-secondary/15 text-primary font-semibold hover:bg-secondary/25 transition-colors"
+          >
+            View Category Toppers
+          </Link>
+        </div>
       </motion.div>
 
       {/* Filters */}
@@ -219,14 +262,12 @@ export default function FundsPage() {
                     <td className="py-4 px-6 text-right text-gray-900 font-medium">
                       {fund.metrics?.navLatest ? formatCurrency(parseFloat(fund.metrics.navLatest)) : "N/A"}
                     </td>
-                    <td className={`py-4 px-6 text-right font-medium ${
-                      (fund.metrics?.return1Y ?? 0) >= 0 ? "text-green-600" : "text-red-600"
-                    }`}>
+                    <td className={`py-4 px-6 text-right font-medium ${(fund.metrics?.return1Y ?? 0) >= 0 ? "text-green-600" : "text-red-600"
+                      }`}>
                       {fund.metrics?.return1Y !== null && fund.metrics?.return1Y !== undefined ? formatPercentage(fund.metrics.return1Y) : "N/A"}
                     </td>
-                    <td className={`py-4 px-6 text-right font-medium ${
-                      (fund.metrics?.return3Y ?? 0) >= 0 ? "text-green-600" : "text-red-600"
-                    }`}>
+                    <td className={`py-4 px-6 text-right font-medium ${(fund.metrics?.return3Y ?? 0) >= 0 ? "text-green-600" : "text-red-600"
+                      }`}>
                       {fund.metrics?.return3Y !== null && fund.metrics?.return3Y !== undefined ? formatPercentage(fund.metrics.return3Y) : "N/A"}
                     </td>
                     <td className="py-4 px-6 text-center">

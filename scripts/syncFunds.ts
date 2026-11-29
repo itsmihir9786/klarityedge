@@ -85,7 +85,7 @@ function getCategoryFromMapping(schemeCode: string): { category: string; subCate
 
 function inferCategoryFromName(schemeName: string): { category: string; subCategory: string; isHeuristic: boolean } {
   const lowerName = schemeName.toLowerCase();
-  
+
   // Heuristic categorization (fallback, marked as unverified)
   if (lowerName.includes('elss') || lowerName.includes('tax saving')) {
     return { category: 'ELSS', subCategory: 'ELSS (Tax Saving)', isHeuristic: true };
@@ -114,16 +114,16 @@ function inferCategoryFromName(schemeName: string): { category: string; subCateg
   if (lowerName.includes('index') || lowerName.includes('nifty') || lowerName.includes('sensex')) {
     return { category: 'Index', subCategory: 'Index Fund', isHeuristic: true };
   }
-  
+
   return { category: 'Other', subCategory: 'Other', isHeuristic: true };
 }
 
 async function syncFundList() {
   console.log('Fetching fund list from MFapi.in...');
-  
+
   try {
     const data = await fetchWithRetry('https://api.mfapi.in/mf');
-    
+
     if (!Array.isArray(data)) {
       throw new Error('Invalid response format from MFapi.in');
     }
@@ -143,7 +143,7 @@ async function syncFundList() {
 
       const amcName = parseAMCName(schemeName);
       const categoryMapping = getCategoryFromMapping(schemeCode);
-      
+
       let category, subCategory;
       if (categoryMapping) {
         category = categoryMapping.category;
@@ -174,7 +174,7 @@ async function syncFundList() {
       });
 
       upserted++;
-      
+
       if (upserted % 10 === 0) {
         console.log(`Upserted ${upserted} schemes...`);
       }
@@ -189,7 +189,7 @@ async function syncFundList() {
 
 async function syncNAVHistory() {
   console.log('Fetching NAV history for active funds...');
-  
+
   const funds = await prisma.fund.findMany({
     where: {
       isActive: true,
@@ -206,7 +206,7 @@ async function syncNAVHistory() {
     try {
       const url = `https://api.mfapi.in/mf/${fund.schemeCode}`;
       const data = await fetchWithRetry(url);
-      
+
       if (!data || !data.data || !Array.isArray(data.data)) {
         console.error(`Invalid NAV data for ${fund.schemeCode}`);
         failCount++;
@@ -217,9 +217,10 @@ async function syncNAVHistory() {
       let navUpserted = 0;
 
       for (const nav of navData) {
-        const date = new Date(nav.date);
-        // Normalize date to midnight to avoid timezone issues
-        date.setHours(0, 0, 0, 0);
+        const match = /^(\d{2})-(\d{2})-(\d{4})$/.exec(String(nav.date).trim());
+        const date = match
+          ? new Date(Date.UTC(Number(match[3]), Number(match[2]) - 1, Number(match[1])))
+          : new Date(nav.date);
         const navValue = parseFloat(nav.nav);
 
         if (isNaN(navValue) || isNaN(date.getTime())) {
@@ -269,12 +270,12 @@ async function main() {
   try {
     console.log('Starting fund data sync...');
     console.log('================================');
-    
+
     await syncFundList();
     console.log('--------------------------------');
     await syncNAVHistory();
     console.log('================================');
-    
+
     console.log('Fund data sync completed successfully');
   } catch (error) {
     console.error('Fund data sync failed:', error);
