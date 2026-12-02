@@ -19,7 +19,7 @@ export default function MobileStickyCta() {
       >
         Get Started
       </Link>
-      <WhatsAppMenu variant="compact" direction="up" />
+      <WhatsAppMenu variant="compact" />
     </div>
   );
 }
