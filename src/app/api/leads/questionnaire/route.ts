@@ -7,8 +7,9 @@ import {
 } from "@/lib/email/templates";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { questionnaireSchema } from "@/lib/questionnaire";
+import { PARTNERS_EMAIL } from "@/config/contact";
 
-const DEFAULT_PARTNER_EMAIL = "partners@klarityedgellp.com";
+const DEFAULT_PARTNER_EMAIL = PARTNERS_EMAIL;
 
 function getClientIp(req: Request): string {
   const forwardedFor = req.headers.get("x-forwarded-for");
@@ -84,7 +85,6 @@ export async function POST(req: Request) {
 
     const data = parsed.data;
     const cleanMessage = data.message.length > 0 ? data.message : null;
-    const consentAt = new Date();
 
     const lead = await prisma.lead.create({
       data: {
@@ -110,12 +110,12 @@ export async function POST(req: Request) {
       name: data.name,
       phone: data.phone,
       intent: data.intent,
+      message: cleanMessage,
     });
 
     const partnerEmail = buildPartnerLeadReportEmail({
       leadId: lead.id,
       submittedAt: lead.createdAt,
-      consentAt,
       name: data.name,
       email: data.email,
       phone: data.phone,

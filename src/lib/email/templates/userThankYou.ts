@@ -1,28 +1,32 @@
-import { escapeHtml, type IntentOption } from "@/lib/questionnaire";
+import {
+  escapeHtml,
+  getThankYouOpeningMessage,
+  type IntentOption,
+} from "@/lib/questionnaire";
+import { ARN_LABEL } from "@/config/credentials";
+import { PARTNERS_EMAIL } from "@/config/contact";
 
 export interface UserThankYouParams {
   name: string;
   phone: string;
   intent: IntentOption;
+  message?: string | null;
 }
 
-const INTENT_PLAIN_PHRASE: Record<IntentOption, string> = {
-  "Review my existing Investments": "reviewing your existing investments",
-  "Start a SIP": "starting a Systematic Investment Plan (SIP)",
-  "Invest Lump-sum": "making a lump-sum investment",
-  "Start SIF / AIF / PMS": "exploring SIF, AIF, or PMS solutions",
-  "Start Life / Term Insurance": "starting life or term insurance coverage",
-  "Nothing as of now": "getting in touch with us",
-};
-
-export function buildUserThankYouEmail({ name, phone, intent }: UserThankYouParams) {
+export function buildUserThankYouEmail({
+  name,
+  phone,
+  intent,
+  message,
+}: UserThankYouParams) {
   const safeName = escapeHtml(name);
   const safePhone = escapeHtml(phone);
-  const plainIntent = INTENT_PLAIN_PHRASE[intent] ?? escapeHtml(intent);
-  const safePlainIntent = escapeHtml(plainIntent);
+  const openingMessage = getThankYouOpeningMessage(intent, message);
+  const safeOpeningMessage = escapeHtml(openingMessage);
+  const safeArnLabel = escapeHtml(ARN_LABEL);
 
   const subject = "Thank you for reaching out to Klarity Edge LLP";
-  const replyTo = "partners@klarityedgellp.com";
+  const replyTo = PARTNERS_EMAIL;
 
   const html = `
     <div style="font-family: Arial, Helvetica, sans-serif; color: #0A2540; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background-color: #ffffff;">
@@ -39,7 +43,7 @@ export function buildUserThankYouEmail({ name, phone, intent }: UserThankYouPara
       <div style="padding: 28px 24px;">
         <h2 style="color: #0A2540; margin: 0 0 16px; font-size: 22px;">Hi ${safeName},</h2>
         <p style="font-size: 15px; line-height: 1.65; margin: 0 0 14px; color: #1f2937;">
-          Thank you for reaching out to Klarity Edge LLP. We have received your request regarding <strong>${safePlainIntent}</strong>.
+          ${safeOpeningMessage}
         </p>
         <p style="font-size: 15px; line-height: 1.65; margin: 0 0 20px; color: #1f2937;">
           Our team will review your details and contact you shortly on your mobile number <strong>+91 ${safePhone}</strong>.
@@ -52,6 +56,9 @@ export function buildUserThankYouEmail({ name, phone, intent }: UserThankYouPara
       </div>
 
       <div style="background-color: #F0F4F8; padding: 16px 24px; border-top: 1px solid #e5e7eb;">
+        <p style="font-size: 11px; color: #4b5563; font-weight: 600; margin: 0 0 6px;">
+          ${safeArnLabel}
+        </p>
         <p style="font-size: 11px; color: #6b7280; line-height: 1.5; margin: 0;">
           Mutual Fund investments are subject to market risks, read all scheme related documents carefully.
         </p>
@@ -65,7 +72,7 @@ export function buildUserThankYouEmail({ name, phone, intent }: UserThankYouPara
     "",
     `Hi ${name},`,
     "",
-    `Thank you for reaching out to Klarity Edge LLP. We have received your request regarding ${plainIntent}.`,
+    openingMessage,
     `Our team will review your details and contact you shortly on your mobile number +91 ${phone}.`,
     "",
     "Warm regards,",
@@ -73,6 +80,7 @@ export function buildUserThankYouEmail({ name, phone, intent }: UserThankYouPara
     "Clarity Today • Prosperity Tomorrow",
     "",
     "---",
+    ARN_LABEL,
     "Mutual Fund investments are subject to market risks, read all scheme related documents carefully.",
   ].join("\n");
 

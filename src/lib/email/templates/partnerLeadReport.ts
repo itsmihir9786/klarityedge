@@ -1,9 +1,9 @@
 import { escapeHtml, type IntentOption } from "@/lib/questionnaire";
+import { ARN_LABEL } from "@/config/credentials";
 
 export interface PartnerLeadReportParams {
   leadId: string;
   submittedAt: Date;
-  consentAt: Date;
   name: string;
   email: string;
   phone: string;
@@ -30,7 +30,6 @@ export function buildPartnerLeadReportEmail(params: PartnerLeadReportParams) {
   const {
     leadId,
     submittedAt,
-    consentAt,
     name,
     email,
     phone,
@@ -45,7 +44,6 @@ export function buildPartnerLeadReportEmail(params: PartnerLeadReportParams) {
   const replyTo = email;
 
   const submittedIst = formatIstDateTime(submittedAt);
-  const consentIst = formatIstDateTime(consentAt);
 
   const utmEntries = Object.entries(utmParams).filter(([, value]) => value.trim().length > 0);
   const utmSummary =
@@ -57,13 +55,13 @@ export function buildPartnerLeadReportEmail(params: PartnerLeadReportParams) {
 
   const safeLeadId = escapeHtml(leadId);
   const safeSubmittedIst = escapeHtml(submittedIst);
-  const safeConsentIst = escapeHtml(consentIst);
   const safeName = escapeHtml(name);
   const safePhone = escapeHtml(phone);
   const safeEmail = escapeHtml(email);
   const safeIntent = escapeHtml(intent);
   const safeSource = escapeHtml(source);
   const safeUtmSummary = escapeHtml(utmSummary);
+  const safeArnLabel = escapeHtml(ARN_LABEL);
   const safeMessageHtml = cleanMessage
     ? escapeHtml(cleanMessage).replace(/\r?\n/g, "<br />")
     : "Not provided";
@@ -120,19 +118,21 @@ export function buildPartnerLeadReportEmail(params: PartnerLeadReportParams) {
               <td style="padding: 10px 8px; font-weight: bold; vertical-align: top; color: #4b5563;">Feedback / Queries</td>
               <td style="padding: 10px 8px; line-height: 1.5;">${safeMessageHtml}</td>
             </tr>
-            <tr style="border-bottom: 1px solid #e5e7eb;">
+            <tr>
               <td style="padding: 10px 8px; font-weight: bold; color: #4b5563;">Source &amp; UTM</td>
               <td style="padding: 10px 8px;">
                 <strong>Source:</strong> ${safeSource}<br />
                 <strong>UTM Params:</strong> ${safeUtmSummary}
               </td>
             </tr>
-            <tr>
-              <td style="padding: 10px 8px; font-weight: bold; color: #4b5563;">Consent</td>
-              <td style="padding: 10px 8px;">Agreed (${safeConsentIst})</td>
-            </tr>
           </tbody>
         </table>
+      </div>
+
+      <div style="background-color: #F0F4F8; padding: 12px 24px; border-top: 1px solid #e5e7eb;">
+        <p style="font-size: 11px; color: #6b7280; margin: 0;">
+          Klarity Edge LLP &bull; ${safeArnLabel}
+        </p>
       </div>
     </div>
   `;
@@ -150,7 +150,8 @@ export function buildPartnerLeadReportEmail(params: PartnerLeadReportParams) {
     `Feedback / Queries: ${cleanMessage ?? "Not provided"}`,
     `Source:             ${source}`,
     `UTM Params:         ${utmSummary}`,
-    `Consent Timestamp:  ${consentIst}`,
+    "---",
+    `Klarity Edge LLP • ${ARN_LABEL}`,
   ].join("\n");
 
   return {

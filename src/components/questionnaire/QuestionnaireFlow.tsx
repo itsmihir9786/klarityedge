@@ -27,9 +27,9 @@ import {
   phoneSchema,
   intentSchema,
   messageSchema,
-  consentSchema,
   normalizeIndianPhone,
   questionnaireSchema,
+  getThankYouOpeningMessage,
 } from "@/lib/questionnaire";
 import { cn } from "@/lib/utils";
 
@@ -83,7 +83,6 @@ export default function QuestionnaireFlow() {
   const [phone, setPhone] = useState("");
   const [intent, setIntent] = useState<IntentOption | "">("");
   const [message, setMessage] = useState("");
-  const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
 
   const [fieldError, setFieldError] = useState<string>("");
@@ -180,22 +179,12 @@ export default function QuestionnaireFlow() {
     setFieldError("");
     setSubmitError("");
 
-    const consentRes = consentSchema.safeParse(consent);
-    if (!consentRes.success) {
-      setFieldError(
-        consentRes.error.issues[0]?.message ||
-          "Please agree to be contacted by Klarity Edge LLP."
-      );
-      return;
-    }
-
     const parsed = questionnaireSchema.safeParse({
       name,
       email,
       phone,
       intent,
       message,
-      consent,
       source,
       utm: utmParams,
       website,
@@ -219,7 +208,6 @@ export default function QuestionnaireFlow() {
           phone: parsed.data.phone,
           intent: parsed.data.intent,
           message: parsed.data.message,
-          consent: parsed.data.consent,
           source: parsed.data.source,
           utm: parsed.data.utm,
           website,
@@ -265,10 +253,12 @@ export default function QuestionnaireFlow() {
         <h2 className="text-2xl md:text-3xl font-bold text-primary font-serif mb-3">
           Thank you, {submittedName}! Our team will contact you shortly.
         </h2>
-        <p className="text-gray-600 text-sm md:text-base max-w-md mx-auto mb-6 leading-relaxed">
+        <p className="text-gray-600 text-sm md:text-base max-w-md mx-auto mb-2 leading-relaxed">
+          {getThankYouOpeningMessage((intent || "Nothing as of now") as IntentOption, message)}
+        </p>
+        <p className="text-gray-500 text-sm max-w-md mx-auto mb-6 leading-relaxed">
           We have sent a confirmation email to{" "}
-          <span className="font-semibold text-primary">{email}</span> regarding{" "}
-          <span className="font-semibold text-primary">{intent}</span>.
+          <span className="font-semibold text-primary">{email}</span>.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
@@ -623,30 +613,6 @@ export default function QuestionnaireFlow() {
                     </div>
                   ))}
                 </dl>
-
-                <div className="pt-1">
-                  <label
-                    htmlFor="q-consent"
-                    className="flex items-start gap-3 cursor-pointer p-3 rounded-xl border border-gray-200 bg-white/80 hover:border-secondary/60 transition-colors focus-within:ring-2 focus-within:ring-secondary"
-                  >
-                    <input
-                      id="q-consent"
-                      name="consent"
-                      type="checkbox"
-                      checked={consent}
-                      onChange={(e) => {
-                        setConsent(e.target.checked);
-                        if (fieldError) setFieldError("");
-                      }}
-                      aria-invalid={Boolean(fieldError)}
-                      aria-describedby={fieldError ? "q-step-error" : undefined}
-                      className="mt-0.5 h-4 w-4 rounded border-gray-300 text-secondary focus:ring-secondary accent-[#F2A900] shrink-0"
-                    />
-                    <span className="text-sm text-gray-700 leading-snug">
-                      I agree to be contacted by Klarity Edge LLP regarding my request.
-                    </span>
-                  </label>
-                </div>
               </div>
             )}
           </motion.div>
@@ -720,6 +686,11 @@ export default function QuestionnaireFlow() {
             </button>
           )}
         </div>
+        {step === TOTAL_STEPS && (
+          <p className="mt-3 text-center sm:text-right text-xs text-gray-500">
+            By submitting, you agree that Klarity Edge LLP may contact you regarding your request.
+          </p>
+        )}
       </form>
     </div>
   );

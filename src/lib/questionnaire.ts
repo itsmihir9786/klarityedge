@@ -80,12 +80,6 @@ export const messageSchema = z
       .max(1000, "Feedback / queries must be 1000 characters or fewer.")
   );
 
-export const consentSchema = z
-  .boolean()
-  .refine((val) => val === true, {
-    message: "Please agree to be contacted by Klarity Edge LLP regarding your request.",
-  });
-
 export const sourceSchema = z
   .string()
   .optional()
@@ -123,7 +117,6 @@ export const questionnaireSchema = z.object({
   phone: phoneSchema,
   intent: intentSchema,
   message: messageSchema,
-  consent: consentSchema,
   source: sourceSchema,
   utm: utmSchema,
   // Honeypot field: must remain empty
@@ -132,6 +125,17 @@ export const questionnaireSchema = z.object({
 
 export type QuestionnaireInput = z.input<typeof questionnaireSchema>;
 export type QuestionnaireData = z.output<typeof questionnaireSchema>;
+
+export function getThankYouOpeningMessage(
+  intent: IntentOption,
+  message?: string | null
+): string {
+  const hasMessage = Boolean(message && message.trim().length > 0);
+  if (intent === "Nothing as of now" && hasMessage) {
+    return "Thank you for reaching out to Klarity Edge LLP. We have received your feedback.";
+  }
+  return "Thank you for reaching out to Klarity Edge LLP. We have received your request regarding getting in touch with us.";
+}
 
 export function escapeHtml(str: string): string {
   return str
