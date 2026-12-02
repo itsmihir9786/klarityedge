@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useRef, useEffect, type KeyboardEvent, type FormEvent } from "react";
-import { MessageCircle, ChevronDown, Send, ArrowRight } from "lucide-react";
+import { useState, useRef, useEffect, type KeyboardEvent } from "react";
+import { MessageCircle, ChevronDown, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { WHATSAPP_NUMBER } from "@/config/contact";
 
-export const WHATSAPP_NUMBER = "919137393038";
+export { WHATSAPP_NUMBER };
 
 export interface WhatsAppOption {
   id: string;
@@ -38,6 +39,11 @@ export const WHATSAPP_OPTIONS: WhatsAppOption[] = [
     label: "Life / Term insurance",
     prefill: "Hi Klarity Edge LLP, I am looking for guidance on Life / Term insurance.",
   },
+  {
+    id: "general",
+    label: "General enquiry",
+    prefill: "Hi Klarity Edge LLP, I have a general enquiry and would like to connect with your team.",
+  },
 ];
 
 export function buildWhatsAppUrl(message: string): string {
@@ -56,11 +62,8 @@ export default function WhatsAppMenu({
   className,
 }: WhatsAppMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [showCustom, setShowCustom] = useState(false);
-  const [customMessage, setCustomMessage] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const customInputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -90,22 +93,6 @@ export default function WhatsAppMenu({
       document.removeEventListener("keydown", handleEscape);
     };
   }, [isOpen]);
-
-  useEffect(() => {
-    if (isOpen && showCustom) {
-      customInputRef.current?.focus();
-    }
-  }, [isOpen, showCustom]);
-
-  const handleCustomSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const message =
-      customMessage.trim() || "Hi Klarity Edge LLP, I have a question.";
-    window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-    setCustomMessage("");
-    setShowCustom(false);
-    setIsOpen(false);
-  };
 
   const handleMenuKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Escape") {
@@ -140,7 +127,7 @@ export default function WhatsAppMenu({
               Connect via WhatsApp
             </span>
             <p className="text-gray-600 text-sm mt-1">
-              Choose a topic or send a custom message to our advisory team.
+              Choose a topic to connect directly with our advisory team.
             </p>
           </div>
           <ChevronDown
@@ -223,49 +210,7 @@ export default function WhatsAppMenu({
                 </a>
               </li>
             ))}
-
-            <li role="none" className="pt-1 border-t border-gray-100">
-              <button
-                role="menuitem"
-                type="button"
-                aria-expanded={showCustom}
-                onClick={() => setShowCustom((prev) => !prev)}
-                className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-[#15803d] hover:bg-[#25D366]/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary text-left"
-              >
-                <span>Free-flow chat (Ask a question)</span>
-                <ChevronDown
-                  size={15}
-                  className={cn("transition-transform shrink-0", showCustom && "rotate-180")}
-                  aria-hidden="true"
-                />
-              </button>
-            </li>
           </ul>
-
-          {showCustom && (
-            <form onSubmit={handleCustomSubmit} className="px-2 pb-2 pt-1 space-y-2">
-              <label htmlFor="wa-custom-message" className="sr-only">
-                Type your WhatsApp question
-              </label>
-              <textarea
-                ref={customInputRef}
-                id="wa-custom-message"
-                rows={2}
-                maxLength={500}
-                value={customMessage}
-                onChange={(e) => setCustomMessage(e.target.value)}
-                placeholder="Type your question for our team..."
-                className="w-full px-3 py-2 text-sm bg-surface border border-gray-300 rounded-xl text-primary focus:outline-none focus:ring-2 focus:ring-[#16a34a] resize-none"
-              />
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-              >
-                <Send size={14} aria-hidden="true" />
-                Open in WhatsApp
-              </button>
-            </form>
-          )}
         </div>
       )}
     </div>
