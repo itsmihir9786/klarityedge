@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
 import * as z from "zod";
 import { sendEmail } from "@/lib/email";
+import { ARN_LABEL } from "@/config/credentials";
 
 const prisma = new PrismaClient();
 
@@ -32,6 +33,7 @@ export async function POST(req: Request) {
         <p>Hi ${validatedData.fullname},</p>
         <p>Thank you for showing interest in starting a SIP with us. Our advisory team will reach out to you shortly on ${validatedData.phone}.</p>
         <p>Best regards,<br>Klarity Edge Team</p>
+        <p style="font-size: 11px; color: #6b7280; margin-top: 16px;">${ARN_LABEL}<br>Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</p>
       </div>
     `;
     const clientEmailRes = await sendEmail({

@@ -1,3 +1,6 @@
+export const ARN_NUMBER = "366905";
+export const ARN_LABEL = `ARN Number: ${ARN_NUMBER}`;
+
 export interface DistributorCredential {
   product: "SIF" | "AIF" | "PMS";
   /** TODO: Fill in exact certification / exam / empanelment name */

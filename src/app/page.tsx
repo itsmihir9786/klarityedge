@@ -115,7 +115,7 @@ export default function Home() {
             { icon: Shield, title: "EMERGENCY FUNDS MGMT", desc: "Be prepared for life's uncertainties" },
             { icon: Umbrella, title: "LIFE INSURANCE", desc: "Financial protection for your loved ones" },
             { icon: Target, title: "FINANCIAL GOAL SETTING", desc: "Define goals. Create clarity. Achieve more." },
-            { icon: BookOpen, title: "SIF/PMS", desc: "Specialized investment solutions for advanced goals" },
+            { icon: BookOpen, title: "SIF/AIF/PMS", desc: "Specialized investment solutions for advanced goals" },
             { icon: Percent, title: "TAX-EFFICIENT", desc: "Smart strategies to save more" },
             { icon: Crown, title: "WEALTH STRATEGIES", desc: "Personalized strategies for long-term growth" },
             { icon: RefreshCw, title: "SIP, SWP INVESTMENT", desc: "Disciplined investing. Steady cash flow." }

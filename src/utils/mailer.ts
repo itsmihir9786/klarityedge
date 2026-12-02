@@ -1,4 +1,5 @@
 import { sendEmail } from "@/lib/email";
+import { ARN_LABEL } from "@/config/credentials";
 
 /**
  * Sends a welcome email to a new lead/user using the centralized email utility (Titan SMTP / Resend).
@@ -18,6 +19,7 @@ export async function sendWelcomeEmail(toEmail: string, name: string): Promise<{
         <br/>
         <p>Best regards,</p>
         <p><strong>The Klarity Edge Team</strong></p>
+        <p style="font-size: 11px; color: #6b7280; margin-top: 16px;">${ARN_LABEL}<br>Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</p>
       </div>
     `;
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Building2, Calendar, MapPin } from "lucide-react";
+import { ARN_LABEL } from "@/config/credentials";
 
 export default function Footer() {
   return (
@@ -58,13 +59,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* 2-Column LLP Details Row */}
+        {/* 2-Column Registration & Incorporation Row */}
         <div className="border-t border-secondary/30 pt-6 pb-8 mb-6 flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16">
           <div className="flex items-center gap-3 text-primary text-sm font-medium">
             <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-secondary">
               <Building2 size={20} />
             </div>
-            <span>LLP Identification Number: ACZ-7814</span>
+            <span>{ARN_LABEL}</span>
           </div>
           <div className="flex items-center gap-3 text-primary text-sm font-medium">
             <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-secondary">

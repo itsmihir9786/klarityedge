@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { AlertTriangle, TrendingUp, ShieldCheck, Coins, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ARN_LABEL } from "@/config/credentials";
 
 export default function MutualFundsPage() {
   return (
@@ -83,7 +84,7 @@ export default function MutualFundsPage() {
       >
         <h3 className="text-lg font-semibold text-primary mb-2">Distributor Disclosure</h3>
         <p className="text-gray-700 text-sm leading-relaxed">
-          Klarity Edge LLP is a distributor partner empanelled with Prudent Corporate Advisory Services Ltd. (AMFI-registered Mutual Fund Distributor). ARN/EUIN: [Placeholder]
+          Klarity Edge LLP is a distributor partner empanelled with Prudent Corporate Advisory Services Ltd. (AMFI-registered Mutual Fund Distributor). {ARN_LABEL}
         </p>
       </motion.div>
 

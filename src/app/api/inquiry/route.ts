@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
 import * as z from "zod";
 import { sendEmail } from "@/lib/email";
+import { ARN_LABEL } from "@/config/credentials";
 
 const prisma = new PrismaClient();
 
@@ -33,6 +34,7 @@ export async function POST(req: Request) {
             ${validatedData.message}
           </blockquote>
           <p><strong>Time:</strong> ${new Date().toLocaleString()}</p>
+          <p style="font-size: 11px; color: #6b7280; margin-top: 16px;">${ARN_LABEL}</p>
         </div>
       `;
       const teamEmailRes = await sendEmail({
